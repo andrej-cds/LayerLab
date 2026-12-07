@@ -49,29 +49,6 @@ export const edits = [
     replace: '  ...(process.env.LAYERLING_DESKTOP === "true" && !isStaticExport ? { output: "standalone" as const } : {}),\n  ...(isStaticExport\n    ? {',
   },
   {
-    name: "Izvoz STEP: navadna skupina se združi v eno telo z imenom skupine (rob za Chamfer v Fusionu)",
-    file: "apps/web/src/lib/stepExport.ts",
-    marker: "CDS: group fused",
-    find: "      const inner = await buildScope(brep, restoreGroupedChildren(shape).filter((child) => !child.hidden), skipped, budget, true);\n      // A group shown in one colour gives it to all its parts, as the editor draws it; with Multicolor they keep their own (#1305).\n      parts.push(...inner.map((part) => ({ ...part, ...(groupShowsPartColors(shape) ? {} : { color: shape.color }), bundle })));\n      continue;",
-    replace: `      // CDS: group fused - the group is one body in the editor, so it is one body in the file too.
-      const inner = await buildScope(brep, restoreGroupedChildren(shape).filter((child) => !child.hidden), skipped, budget, true);
-      if (inner.length > 1) {
-        const fused = brep.fuseAll(inner.map((part) => part.solid) as Parameters<Brep["fuseAll"]>[0]);
-        if (fused.ok) {
-          const box: Aabb = {
-            min: [0, 1, 2].map((i) => Math.min(...inner.map((part) => part.box.min[i]))) as Aabb["min"],
-            max: [0, 1, 2].map((i) => Math.max(...inner.map((part) => part.box.max[i]))) as Aabb["max"],
-          };
-          parts.push({ solid: fused.value as BrepSolid, box, name: shape.name, kind: inner[0].kind, color: groupShowsPartColors(shape) ? inner[0].color : shape.color, bundle });
-          continue;
-        }
-        skipped.push({ name: shape.name, kind: shape.kind, reason: "the group's parts could not be fused; exported separately", code: "failed" });
-      }
-      // A group shown in one colour gives it to all its parts, as the editor draws it; with Multicolor they keep their own (#1305).
-      parts.push(...inner.map((part) => ({ ...part, ...(groupShowsPartColors(shape) ? {} : { color: shape.color }), bundle })));
-      continue;`,
-  },
-  {
     name: "Sistemske pisave: namizna lupina jih ponudi sama (okno »Dodaj pisave iz računalnika« deluje tudi brez Chromiuma)",
     file: "apps/web/src/lib/systemFonts.ts",
     marker: "CDS: desktop system fonts",
@@ -432,8 +409,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/components/LanguageSwitch.tsx",
     marker: 'a === "sl" ? -1',
-    find: "          {LANGUAGES.map((option) => {",
-    replace: '          {[...LANGUAGES].sort((a, b) => (a === "sl" ? -1 : b === "sl" ? 1 : 0)).map((option) => {',
+    find: "          {LANGUAGES.filter((option) =>",
+    replace: '          {[...LANGUAGES].sort((a, b) => (a === "sl" ? -1 : b === "sl" ? 1 : 0)).filter((option) =>',
   },
   {
     name: "Pisave: uvoz nalagalnika lastnih pisav",
@@ -866,8 +843,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/components/AppFooter.tsx",
     marker: "process.env.NEXT_PUBLIC_CDS_VERSION ?",
-    find: "<a href={releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version })}",
-    replace: "<a href={process.env.NEXT_PUBLIC_CDS_VERSION ? `${releaseNotesUrl()}/tag/v${process.env.NEXT_PUBLIC_CDS_VERSION}` : releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version: process.env.NEXT_PUBLIC_CDS_VERSION || version })}",
+    find: "<a href={releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" title={t(\"dashboard.releaseNotesTitle\")} data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version })}",
+    replace: "<a href={process.env.NEXT_PUBLIC_CDS_VERSION ? `${releaseNotesUrl()}/tag/v${process.env.NEXT_PUBLIC_CDS_VERSION}` : releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" title={t(\"dashboard.releaseNotesTitle\")} data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version: process.env.NEXT_PUBLIC_CDS_VERSION || version })}",
   },
   {
     name: "Izvozno okno: stanje za gumb BambuStudio",

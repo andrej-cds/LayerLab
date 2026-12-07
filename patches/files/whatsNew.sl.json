@@ -5674,5 +5674,269 @@
       "Popravljeno",
       "• Telo STEP obdrži barvo iz svoje datoteke namesto da vedno pride v barvi uvoza.\n• Okrogli deli ostanejo okrogli ne glede na spreminjanje velikosti: nazobčan del ali zobnik za ročaj, zožen valj s Size alike ali vtipkano velikostjo. Ležeč valj v izboru z drugimi raste vzdolž, vtipkana širina in višina za izbor pa se ne razveljavljata več.\n• V skici druga krivulja v isti točki ne upogne več prve, okvir in Align pa vidita, kako daleč krivulje štrlijo.\n• Zaobljena škatla z zelo velikimi zaobljenimi konci se ne obrne več narobe, ploščati križni nazobčani deli s posnetji pa obdržijo polni premer.\n• Offset sideways deluje na plošči z luknjo ali ločenimi stebri, skupine z zožitvijo, cevmi ali luknjami pa se ob rezanju, razdelitvi ali raztegu ne sestavijo več narobe.\n• Align to the plate, kliki in Arrange on plates delujejo na vsaki gradbeni plošči; zaklenjeni deli ostanejo pri razporejanju na mestu.\n• PDF risbe zapiše japonske, kitajske in korejske znake namesto vprašajev.\n• Na začetni strani se meni kartice na dnu okna odpre navzgor, zato Delete ni več pod opravilno vrstico."
     ]
+  ],
+  "1.191.0": [
+    [
+      "Novi načini plačila na strani za podporo: Apple Pay in Google Pay tudi brez PayPala",
+      "Stran za podporo zdaj pri vsakem od štirih načinov pokaže, katera plačilna sredstva tam delujejo. Novost: Ko-fi sprejme tudi Apple Pay in Google Pay, poleg tega kartice in druge načine, brez računa in brez PayPala. GitHub Sponsors sprejme kartice, PayPal pa je samo eden od več načinov.\n\nIskrena hvala vsem, ki podpirate layerling in ga želite podpirati redno."
+    ],
+    [
+      "Novi tečaji in zaponke za pokrove",
+      "»Make lid« zdaj zmore več:\n\n– Zaskočni tečaj: pri tečaju zunaj je čep natisnjen na škatli, členki pokrova pa postanejo odprte sponke. Pokrov pritisneš od zgoraj, da se zaskoči.\n– Tečaj na kapi, ki gre čez zunanjost, kot pri teleskopski cevi: os leži za in pod robom, zato se kapa dvigne in odpre.\n– Kavljasta zaponka kot sedma vrsta zapaha, kot pri stari škatli za nakit: kavelj visi na čepu na steni škatle in zagrabi zatič na pokrovu.\n– Magneti ali vogalni vijaki samo v dveh vogalih nasproti tečaja (sprednja stran brez tečaja), tudi v ozki škatli, ki nima prostora za štiri."
+    ],
+    [
+      "Pokrovi za več škatel",
+      "– Drsni pokrov na poševnem robu: škatla z poševno odrezanim vrhom (do 30°) dobi žlebove, ki sledijo naklonu.\n– Prosti pladenj kot predal tudi v škatli, ki je zgoraj zaprta in odprta samo na eni strani, na primer spredaj.\n– S tečajem zadaj ali spredaj zapahi, vrtljivi gumbi in vzvodi ostanejo na škatli, zložljivi vrh se ne obrne, zaklenjen prosti vložek pa pusti škatlo, kjer je.\n– Zračnost čepa tečaja: luknje škatle dobijo polovico, zato pretesen čep iz filamenta potrebuje samo večjo zračnost."
+    ],
+    [
+      "Nove površine: strehe, spirala, tarča, materiali",
+      "– Streha: skodle, lesene šinglje, skrilj, opeka korci, bobrovci in pločevinasta streha z dvignjenimi šivi za modelne stavbe, polagana v vrstah od kapi navzgor, tudi okrog strehe stolpa.\n– Okrogle slike: spirala, tarča in krogi. Spirala in tarča stojita enkrat na sredini okrogle ploskve.\n– Material na barvni kartici: Matte, Glossy, Metal, Brushed metal, Wood, Stone in gotovi materiali, kot so jeklo, medenina, hrast ali marmor. To velja samo za pogled; telo in vsi izvozi ostanejo, kot so.\n– Nastavitve nazadnje narejene teksture se vrnejo pri naslednjem telesu, dokler urejevalnika ne zapreš."
+    ],
+    [
+      "Žlebovi in izbrane ploskve so bolje vidni",
+      "– Na nizki piramidi z »all round« žlebovi zdaj tečejo po pobočju na vseh štirih straneh, ne samo spredaj in zadaj.\n– Izbrane ploskve na modrem ali turkiznem telesu, kot je uvoz, so zdaj osvetljene oranžno namesto modro in jih je lahko videti. To velja tudi za Delete face."
+    ],
+    [
+      "Ročaj za nošenje, ki se zloži ploščato in je natisnjen na mestu",
+      "Ročaj za nošenje, ki se zloži ploščato in je gotov v enem tisku: prečka z roko na vsakem koncu, vsaka roka se konča z okroglim očesom, ki se vrti na čepu na svojem ušescu. Ročaj je zgrajen zložen in se po tisku sprosti z enim potiskom. Stoji na ploskvi ali vdelan v pladenj. Prostor za roko, doseg, širine, debelina, premer čepa in zračnost nastaviš na kartici lastnosti."
+    ],
+    [
+      "Nordic Hook za stenske plošče IKEA Skådis",
+      "Plošča s kavlji, narejena za stenske plošče IKEA Skådis (brez povezave z IKEO), z režami 5 × 15 mm na mreži 40 mm, v knjižnici oblik pod Wall-System. Vrsta kavljev, razmaknjenih 40 mm, vzdolž vrha pade skozi reže, čepi niže pa plošči ne dovolijo, da bi se nagnila. Širino, višino, debelino plošče in prostor v reži nastaviš v inspektorju."
+    ],
+    [
+      "Patties: naključni tresljaj, šesterokotnik in zvezda",
+      "– Premik, vrtenje in velikost lahko naključno streseš pri vsakem vzorcu razen pri luknjasti plošči. Nobena figura ne pride bližje od prečke do druge figure ali roba.\n– Šesterokotnik in zvezda sta še dve gotovi figuri za vzorec motivov."
+    ],
+    [
+      "Navadna okrogla vaza dobi natančno telo",
+      "Vaza s krogom kot prerezom, brez vzorca, z ravnim robom in nogo ter brez vreza je zdaj natančno telo: Delete face, orodje za robove in izvoz STEP ga sprejmejo. Poleg tega se vrsta vaze ne zatakne več, ko se odgovor delavca izgubi, okno za risanje pa telo ob koncu vlečenja zgradi v ozadju."
+    ],
+    [
+      "Korejščina, finščina, norveščina in romunščina so nove, japonščina, brazilska portugalščina in hebrejščina so popolne",
+      "layerling zdaj govori tudi korejsko (한국어), finsko (Suomi), norveško (Norsk bokmål) in romunsko (Română): v vsaki ves vmesnik in vodnik z vsemi 18 poglavji, v korejščini tudi README. Japonščina (日本語) ima zdaj tudi popoln vodnik in zadnje manjkajoče stavke vmesnika; besedila so še vedno pisana za otroke višjih razredov osnovne šole in njihove učitelje. Tudi brazilska portugalščina (Português do Brasil) je popolna: preostali stavki vmesnika in vseh 18 poglavij vodnika. Hebrejščina (עברית) ima zdaj tudi ves vmesnik in vseh 18 poglavij vodnika.\n\nSeznam jezikov je čisto zgoraj desno in v nastavitvah na začetni strani. Program in njegov vodnik zdaj govorita angleško, nemško in še 24 jezikov. Kar jezik še nima, se pokaže v angleščini."
+    ],
+    [
+      "Varnostna kopija na iPhonu in iPadu, ohranitev različice, izvoz in preverjanje tiska",
+      "– Na iPhonu ali iPadu gre varnostna kopija prek lista za deljenje, namesto da Safari sprašuje, ali naj datoteko prenese.\n– Prazna datoteka z imenom »no-update.txt« v mapi layerling ohrani trenutno različico: bližnjica »Start layerling« potem ob zagonu ne prenese novejše.\n– STEP: telesa navadne skupine, ki se dotikajo, gredo ven kot eno telo, kot jih kažeta urejevalnik in STL.\n– Preverjanje tiska ob zaprtju spet izklopi »Show overhangs«, če ga je vklopilo samo.\n– 3MF in OBJ: majhni koščki črte med barvnimi vložki, na primer trepalnice na vitražni sliki, ne ostanejo več izpuščeni kot trske."
+    ],
+    [
+      "Offset zdaj deluje tudi na mrežnih telesih",
+      "Telesa iz trikotnikov, kot so uvoz STL, ločen del ali tekstura površine, se z Offset niso dala povečati ali pomanjšati, tudi po Simplify mesh ne: jedro CAD takih teles sploh ne more odmakniti.\n\nZdaj layerling namesto tega kotali kroglo po površini. Robovi so vedno zaobljeni, kar je pri grobem vzorcu običajno ravno to, kar želiš. To deluje za mreže do 3000 trikotnikov in traja nekaj sekund; gostejšo najprej zmanjšaj s Simplify mesh."
+    ],
+    [
+      "Gridfinity: luknje za magnete v osnovni plošči",
+      "Osnovna plošča ima zdaj stikalo »Magnet holes«, kot ga ima koš. Vklopljeno, plošča stoji na dnu debeline 3,6 mm, visoka je 8,6 mm, z luknjo za magnet 6 × 2 mm v vsakem vogalu vsake vdolbine, točno pod lastnimi luknjami koša, in eno v vsaki polovični celici.\n\nMagnete vtisni ali prilepi od zgoraj. Luknje delujejo tudi s »Swallowtail«, »Clip notches« in »GridFlock puzzle« ter ostanejo na vsakem kosu plošče, razdeljene za tiskalnik."
+    ]
+  ],
+  "1.192.0": [
+    [
+      "Votlenje z odprto steno iz celic Voronoi",
+      "Votlenje ima zdaj »Open wall«: stena je prerezana s celicami Voronoi, nepravilno mrežo, kot na kosti ali svetilki. Deluje na vsakem telesu, tudi na jajcu ali vazi.\n\nNastaviš velikost celic, mostiček med celicami in drugo razporeditev. Odprta stran in dno, na katerem telo stoji, obdržita trden rob. Dokler se spreminjajo samo celice, nova razporeditev traja okoli sekunde.\n\nCelice Voronoi in zložljiva noga ali prosti vložek se izključujejo: vklop enega izklopi drugega."
+    ],
+    [
+      "Stenski vzorci tudi na rahlo ukrivljenih stenah",
+      "Opeka, kamniti in lesni okvir, kamnite stene, kvadrati in trikotniki se zdaj čisto režejo tudi na stenah, ki so le rahlo ukrivljene, kot je zunanjost modelne železniške stavbe. Prej so bile čiste samo ploskve, ki so stale skoraj natanko na osi; pri drugih so bili spoji razcefrani ali podvojeni. Zdaj ploskve z nagibom do 30° štejejo kot ravna ploskev najbližje osi."
+    ],
+    [
+      "Torus s koti in votlino",
+      "Torus ima dva nova kota: kot cevi (1 do 360°) obdrži samo del cevi, reža se odpre zgoraj, dno ostane, zato torus leži na plošči, ne da bi ga premaknil. Kot obroča (1 do 360°) obroč reže od dvanajste ure v smeri urnega kazalca z ravnimi konci. Oba lahko združiš.\n\nS stikalom »Hollow« in debelino stene (privzeto 1 mm) cev postane cev za pretok."
+    ],
+    [
+      "Valj s kotom",
+      "Valj ima kot (1 do 360°): dobiš rezino od dvanajste ure v smeri urnega kazalca, kot pri Sector. Nastavitve, ki rezini ne ustrezajo, so skrite. Telo ostane natančno, z resničnimi loki."
+    ],
+    [
+      "Škatla kot odprt okvir",
+      "Stikalo »Open frame« škatlo v enem koraku spremeni v okvir iz robov. Odprtina (X, Y in Z) gre skozi v vseh treh smereh, ostanejo samo robne prečke (privzeto 2 mm). Pri poševnih, zoženih ali stožčastih škatlah je stikalo sivo."
+    ],
+    [
+      "Letnice kot gotova okrogla slika",
+      "Vzorec »Image« ima četrto okroglo sliko: letnice okrog sredice malo izven sredine, neenakih širin in rahlo valovite, z nekaj razpokami zaradi sušenja in pasom skorje okrog, kot konec žaganega hloda. Na okrogli vrhnji ploskvi stoji na sredini."
+    ],
+    [
+      "Širina okvirja z robovi, pokrovi za teksturirane škatle",
+      "Kartica teksture ima skupino »Edges and frame«: rob zgoraj in spodaj, ohranitev gladkih ostrih robov, nov drsnik »Frame width« in »Fade in over« zdaj stojijo skupaj. Širina okvirja pusti gladek okvir okrog vzorca, kot slika v okvirju.\n\nPoleg tega je pokrov škatle, ki je bila zgrajena s pokrovom na tečaju in nato teksturirana, mogoče spremeniti: »Make lid« ga spremeni pod teksturo in teksturo znova položi z enakimi nastavitvami."
+    ],
+    [
+      "Zareze za prste na dveh ali štirih straneh",
+      "Za tesno sedeč pokrov je nastavitev »Notches«: 1 spredaj kot doslej, 2 spredaj in zadaj ali 4, po ena na sredini vsake strani. Okrogla posoda jih dobi tudi. Pokrov na tečaju se odpre samo nasproti njega in obdrži eno zarezo."
+    ],
+    [
+      "Patties: en seznam za vzorce in figure",
+      "Seznam vzorcev zdaj pokaže vse na enem mestu, pod dvema naslovoma: vzorci, ki skupaj napolnijo ploščo, in gotove figure v vrstah ali obročih. Ločenega polja »Figure« ni več, gumb za nalaganje lastne figure pa stoji tik pod seznamom."
+    ],
+    [
+      "Lastovičji rep z zračnostjo 0 brez reže",
+      "Končna zračnost jezička, zatičev in čepov zdaj sledi nastavljeni zračnosti. Pri zračnosti 0 ne ostane nobena reža, dolžina filamenta pa ne zahteva več zračnosti."
+    ],
+    [
+      "Offset za več teles naenkrat",
+      "Izberi več teles in Offset vsako povečuje ali pomanjšuje posebej, za isto razdaljo in z istimi nastavitvami. Vsak rezultat ostane svoje telo. To je priročno za veliko majhnih izvrtin, ki naj vse dobijo enak prostor.\n\nČe kakega telesa ni mogoče odmakniti, se nič ne spremeni in okno ga poimenuje."
+    ],
+    [
+      "Poln krog: zaprt obroč",
+      "Ovijanje okrog valja ima novo stikalo »Full circle (360°)«. layerling potem vzame premer iz dolžine oblike in oba konca se združita v zaprt obroč, brez reže, kjer se srečata."
+    ],
+    [
+      "Kopiranje z Alt na ročajih za vrtenje",
+      "Drži Alt, ko primeš ročaj za vrtenje: oblika ostane na mestu, kopija pa prevzame zasuk, kot v Tinkercadu. Prečka in njena kopija, zasukana za 90°, naredita križ v enem koraku."
+    ],
+    [
+      "Skica vrtenja pri premaknjenem telesu",
+      "Ko urejaš pokončno vrteno telo, ki si ga premaknil, na primer po združevanju načrtov in zlaganju delov, se njegova skica zdaj odpre na višini telesa samega in z okoliško referenco, središčeno na njegovi osi, namesto na delovni ravnini."
+    ],
+    [
+      "Žep za magnet na hrbtni strani oznake",
+      "Če oznako prikažeš z zadnje strani, žep za magnet tam zdaj dobi pravo globino. Medtem ko je odprto orodje za ploskve ali točke, je oznaka prikazana, kot je, nato pa se spet obrne."
+    ],
+    [
+      "Besedilo obdrži velikost črk",
+      "Če izprazniš besede besedila in vtipkaš nove, črke ostanejo tako velike kot prej. Prej so postale približno dvakrat večje."
+    ],
+    [
+      "3MF s predogledno sliko",
+      "Izvožena datoteka 3MF zdaj vsebuje majhno kvadratno predogledno sliko tvojega načrta, da jo lahko pokažejo drugi programi. Slika izvoza nikoli ne zadrži: čaka največ 2,5 sekunde."
+    ],
+    [
+      "Enostavnejše varnostne kopije z mapo za kopije",
+      "Namesto treh mehanizmov je zdaj en: samodejna varnostna kopija za vsak načrt, vedno vklopljena, z intervalom v minutah, in zadnja različica datoteke, ki je bila prepisana, se ohrani. V Chromu in Edgeu začetna stran vpraša za mapo za kopije; vsi načrti gredo tja enkrat na uro kot ZIP, samo kadar se je kaj spremenilo, ohranijo pa se zadnji trije. Dokler mapa deluje, opomnik in kartica za kopije izgineta."
+    ],
+    [
+      "Izklop namigov ob lebdenju",
+      "V nastavitvah lahko izklopiš brskalnikove lastne oznake ob lebdenju na gumbih, ročajih in puščicah povsod. Interaktivna pomoč in iskanje po nastavitvah ostaneta."
+    ],
+    [
+      "Tajščina",
+      "Vmesnik je zdaj na voljo v tajščini (ภาษาไทย), vseh 7389 stavkov. Prevod je naredil Claude in ga domači govorec še ni pregledal, zato so popravki v razpravah zelo dobrodošli. Vodnik zaenkrat ostaja v angleščini."
+    ],
+    [
+      "Gridfinity koši z veliko predelki so hitrejši",
+      "Koš z veliko predelki se nariše približno 1,2-krat hitreje, tudi ob vsakem koraku vlečenja pregrade (na primer 95 namesto 118 milisekund pri 6 x 4 predelkih). Manjši dobički so še pri skici, obrisih, odprtih robovih mreže in risanju velikih teles: posamezni koraki izračuna, ne layerling kot celota, na primer obrisi v skici 48 namesto 117 milisekund ali natančna risba 200.000 trikotnikov 0,36 namesto 0,6 sekunde.\n\nZačetna stran in urejevalnik se ob prvem obisku naložita približno 30 % manj (1,42 namesto 2,07 MB v produkcijski gradnji), ker se seznam »What is new« prenese šele, ko ga odpreš."
+    ]
+  ],
+  "1.193.0": [
+    [
+      "Gradbeni deli za modelne hiše: vrata, okna, frčade, dimniki in napisi",
+      "Nova vrsta oblike »Building part« s 60 vrati, okni, izložbami, frčadami, dimniki, vodnimi hrbtišči in napisi v devetih slogih, od angleške hišice do divjega zahoda. V knjižnici oblik stoji pod »Houses & building parts«, pri izbiri pomaga kartica z iskanjem in filtrom sloga, vse nastavitve dela pa so v oknu lastnosti.\n\nNa steni s teksturo površine del obdrži teksturo čisto in sedi na gladki podlagi za lepilo; izreže tudi svetlobno luknjo, odprtino pod frčado ali dimnik. Napisi in dimniki pridejo v tiskarski legi."
+    ],
+    [
+      "Vložek za orodje: pladenj z žepom, prilagojenim vsakemu orodju",
+      "Orodje položi na list papirja, posnemi od zgoraj in layerling v pladenj za orodjarno, predal ali blok Gridfinity izreže žep, prilagojen vsakemu. List (A3 do A6, B5, Letter, Legal in več ali lastna velikost) da merilo; layerling sam najde njegove vogale, ti pa jih lahko povlečeš. Namesto fotografije deluje tudi risba SVG: vsak zaprt obris postane žep. Z enim klikom nastaviš udobno vdolbino za prijem."
+    ],
+    [
+      "Jermenica, zobnik in Hirthov spoj za gredi motorjev",
+      "Izvrtina ima zdaj lahko ravnino, kot gred koračnega motorja: D z eno ravnino ali dvojni D z dvema. Pod »Motor shaft« jo z enim klikom izpolniš za NEMA 17, 14 ali 11, NEMA 23 ali 28BYJ-48; za katero koli drugo gred vtipkaš premer in širino čez ravnino iz podatkovnega lista.\n\n»Bore clearance« doda prostor na vsaki strani, tudi ravnini, da natisnjen del zdrsne na gred."
+    ],
+    [
+      "Okvir škatle: odprtine od 0 in okvir iz Rounded box",
+      "Vsaka odprtina odprtega okvira se zdaj začne pri 0, 0 pa izpusti rezi, ki jih potrebuje: pri Opening Z 0 ostane samo rez od zgoraj in dobiš kvadratno cev, pri vseh treh 0 pa polno škatlo. Prej je »closed« pustil režo 0,1 mm.\n\nOkvir je lahko tudi Rounded box: vogali, vrh in dno so zaobljeni, nova pika spredaj nastavi zaobljitev zgornjih robov, tri odprtine pa imajo lahko zaobljene vogale, skupaj ali vsaka posebej."
+    ],
+    [
+      "Tečaj: solzaste luknje za čep in tesen čep iz filamenta",
+      "Tečaj iz knjižnice oblik ima dve možnosti za pokrovov tečaj: solzaste luknje za čep imajo na vrhu konico pod 45 stopinj, zato se ne povesijo, ko se tečaj tiska ležeč. »Pin sits tight in the back leaf« je za kos filamenta kot čep: zadnji list ga drži z majhno zračnostjo, sprednji list pa se vrti na njem s polno zračnostjo."
+    ],
+    [
+      "Kavelj Skådis z zaobljenimi notranjimi vogali",
+      "Nova nastavitev »Rounded inner corners« zaobli vogal nad vsakim kavljem in čepom, kjer zapusti ploščo, da obremenitev ne vleče za ostro zarezo. Novi kavlji dobijo 1 mm; shranjeni kavlji obdržijo ostre vogale."
+    ],
+    [
+      "Lončnica: podrobna nastavitev odtočnih lukenj",
+      "Srednjo luknjo lahko vklopiš in izklopiš in ima svoj premer. Luknje okrog stojijo na »Hole circle«, ki ga nastaviš, in se začnejo pri »Start angle«; mogoče jih je do 25. Kadar se luknje ne prilegajo, preverjanje zdaj pove zakaj in poimenuje najmanjši krog, ki deluje. Vrstice imajo jasnejša imena, »Hollow foot« pa kratko razlago."
+    ],
+    [
+      "Pokrov: zapahi tudi na levi in desni, zareze za prste ostanejo ločene",
+      "Brez tečaja nova nastavitev »Latches on each side« (0 do 4) postavi zapahe tudi na levo in desno stran, za vsako vrsto zapaha. Dolga škatla ima lahko enega na vsakem koncu in dva ali tri vzdolž vsake dolge strani; kjer se srečajo okrog vogala, ostanejo ločeni.\n\nNa majhni posodi so se štiri zareze za prste zlile v en rez. Sosednje zareze se zdaj zožijo za milimeter naenkrat, dokler med njimi ne ostane vsaj 1 mm stene; če je še vedno preblizu, to pove sporočilo."
+    ],
+    [
+      "Tekstura površine: kopiraj, prilepi in čisti robovi",
+      "Kartica teksture ima »Copy texture« in »Paste texture«, kot čopič za oblikovanje: teksturo z vsemi nastavitvami prenesš na drugo telo, ki že ima svojo; njegove izbrane ploskve in območja ostanejo. Undo to vrne.\n\nSatovje, celice in košarasto pletenje se zdaj čisto končajo ob robu škatle in zaobljenih vogalih, na ravni meji pod gladkim robom namesto da bi se razpadlo v zlomljene koščke; spoji pletenja niso več razcefrani."
+    ],
+    [
+      "Gridfinity: premaknjeni šivi pri razdelitvi",
+      "»Split to fit the printer« ima novo stikalo »Staggered seams« za razdelitev, kjer bi se štiri plošče srečale v točki. Vsak drugi stolpec plošč je potem razdeljen tako, da noben njegov šiv ni v liniji s šivi sosednjih stolpcev, kot se polagajo opeke, zato se nikjer ne srečajo štiri plošče in noben šiv ne teče čez vso širino plošče.\n\nPogosto ne potrebuje več plošč kot prej; vrstica nad gumbom jih prešteje. Ključi Swallowtail, sponke in sestavljanka GridFlock plošče spajajo kot doslej."
+    ],
+    [
+      "Gridfinity: obroba kot ločeni deli",
+      "»Split to fit the printer« ima novo stikalo »Padding as separate parts«: obroba odpade kot trakovi, ki se z istimi ključi Swallowtail ali sponkami spajajo s ploščami in med seboj. Kjer odpade vsa, imajo plošče samo cele celice, zato plošče enake velikosti ustrezajo kjer koli v predalu.\n\nVsaka stran z vsaj 14,2 mm obrobe postane trakovi; ožja obroba ostane na ploščah. Ne z GridFlock sestavljanko, ne s polovičnimi celicami v obrobi, »Corner pockets« pa samo skupaj z »clip notches«."
+    ],
+    [
+      "Cruise ohrani obrnjen del",
+      "Pokrov, ki si ga obrnil za tisk na vrhu, se je ob prenosu s C vrnil v staro lego. Zdaj stran, ki gleda navzdol, ostane stran, ki gre na ploskev. Del, ki je samo nagnjen ali leži na boku, še vedno spet stoji pokonci."
+    ],
+    [
+      "Načrt brez vsebine se ne odpre več prazen",
+      "Ko je brskalnik izgubil vsebino načrta, njegova kartica na začetni strani pa je še bila tam, se je načrt odprl prazen in prvo shranjevanje je prazno stanje prepisalo za vedno.\n\nZdaj ostane na začetni strani, sporočilo pa te napoti, da ga vrneš z »Restore backup« ali »Earlier versions«. layerling tudi ob vsakem obisku znova prosi Chrome in Edge, naj ohranita tvoje načrte tudi ko se disk polni."
+    ],
+    [
+      "Rdeče opozorilo »ni shranjeno« je mogoče zložiti in premakniti",
+      "Dokler shranjevanje ne deluje, rdeče opozorilo ostane in je ležalo na sredini delovne površine. Puščica zgoraj desno ga zloži v majhen trak v spodnjem levem kotu, njegova naslovna vrstica pa ga premakne, kamor ne ovira. Trak ostane, dokler shranjevanje ne deluje; drug razlog ga spet odpre."
+    ],
+    [
+      "Ključavnica in oko: večja in dobro vidna",
+      "Gumbi zgoraj desno v oknu lastnosti (ključavnica, zaklep oblike, oko) so večji. Ko je oblika zaklenjena ali skrita, je njen gumb zapolnjen z oranžno, tudi pri svetli barvni shemi in na majhnem zaslonu."
+    ],
+    [
+      "Split: puščica ravnine je dobro vidna",
+      "Puščico, za katero povlečeš ravnino reza, je bilo na rdeči in sivi težko razločiti. Zdaj je večja, oranžna in ima svetel rob, kot puščice za vrtenje, ter jo je lažje prijeti."
+    ],
+    [
+      "Merilni trak: druga točka pristane na telesu, na katero pokažeš",
+      "Pri izbranem telesu je merilni trak meril samo na tem telesu. Pokaži na drugo telo in točka je padla na gradbeno ploščo pod njim, število pa je bilo napačno. Zdaj se točka najprej pripne na izbor, sicer na vsako drugo vidno telo, na robove in pravokotno kot običajno."
+    ],
+    [
+      "Na seznamu jezikov samo jeziki, ki jih potrebuješ",
+      "Seznam jezikov zgoraj desno je zrasel z vsakim novim jezikom. Na koncu seznama »Choose languages…« zdaj omogoča izbiro jezikov, ki jih potrebuješ; seznam potem pokaže samo te in tistega, ki je v uporabi.\n\n»Show all« vrne celoten seznam. Tvoja izbira se hrani v tem brskalniku."
+    ],
+    [
+      "Vseh 27 jezikov je popolnih",
+      "Vsako besedilo programa, vsako poglavje vodnika in vsak odgovor v FAQ zdaj obstaja v vseh 27 jezikih; prej so nekateri jeziki pri novejših funkcijah padli nazaj na angleščino. Slike vodnika v španščini, francoščini, brazilski portugalščini, poenostavljeni kitajščini in ruščini so posnete znova. Novo v FAQ: kako je layerling zgrajen in koliko stane."
+    ],
+    [
+      "Manjši popravki",
+      "– Ukrivljena cev: tulec okrog izbranega odseka se pokaže samo med delom na kartici Segments in nikoli med vlečenjem.\n– Pokrov z zapahom: izvrtina zapaha ne predre več cevi.\n– Patties: gotove figure obdržijo nastavljeno prečko, tudi dolge in iz več delov.\n– Vrtena telesa obdržijo svoje 3D merilo, ko urejaš skico.\n– Izvoz OBJ: zadnji trikotnik se v Bambu Studio ne izgubi več.\n– Split: nastavitve konektorjev se zapomnijo za naslednjič."
+    ]
+  ],
+  "1.194.0": [
+    [
+      "Wall-System: združljiv z IKEA Skådis, s slogi kavljev, držalom za oznako in zarezami za prijem",
+      "Deli za stenske plošče (kavelj, škatla, skodelica in plošča) imajo v knjižnici oblik svoj razdelek, Wall-System, in so združljivi s stenskimi ploščami IKEA Skådis (layerling nima povezave z IKEO). Kavelj zdaj pride kot kavelj J, dvojni kavelj, vilice, polica in stojalo za čepe, z dolžinami in debelinami krakov, ki jih nastaviš, robovi kavljev pa so lahko zaobljeni.\n\nŠkatla ima držalo za oznako, ki zdrsne noter od zgoraj, in nov del Label, ki mu ustreza; škatla in skodelica imata zareze za prijem levo, spredaj in desno."
+    ],
+    [
+      "Okvir za sliko",
+      "V knjižnici oblik pod Decorative je nova oblika: okvir za sliko vnesene velikosti. Izbereš obris (pravokotnik, zaobljeni vogali, lok ali oval) in enega od devetih profilov ter zunanji rob, kot so valovi ali bisere. Utor sprejme sliko, steklo, pasepartu in hrbtišče, vrstica pod velikostjo slike pa pove, na kaj sta steklo in hrbtišče izrezana.\n\nOkvir se tiska ležeč brez podpor. Če je večji od plošče, pomaga Split."
+    ],
+    [
+      "Vložek za orodje: posneti žepi in okrogle vdolbine za prijem",
+      "Žepi vložka za orodje so zdaj lahko posneti vzdolž zgornjega roba (0 do 5 mm), da orodje lažje pade noter, vdolbina za prijem pa je lahko okrogla namesto ravne. Gumb na predogledu pokaže sliko, kjer nastaviš vogale lista in vdolbine za prijem, skoraj tako veliko kot okno.\n\nNovo tudi: Smooth the outlines za razcefrane robove iz grobe fotografije in Takes a pocket out, da izpustiš packo ali senco, ki je bila vzeta za orodje. Privzete vrednosti ostanejo, kot so bile."
+    ],
+    [
+      "Gridfinity: premik obrobe, velikost predala ostane",
+      "Pod vrsticami obrobe osnovne plošče je stikalo »Keep the drawer size«. Ko je vklopljeno, se sprememba obrobe ene strani vzame ali da nasprotni strani, zato Drawer width in Drawer depth ostaneta, kot sta.\n\nPri 10 mm zadaj in 30 mm spredaj 21 mm zadaj pusti 19 mm spredaj, z »Half cells in the padding (21 mm)« pa se vrsta polovičnih celic premakne nazaj."
+    ],
+    [
+      "Merilni trak: središče majhnih lukenj, ravne meritve med deli",
+      "Središče majhne luknje se zdaj ujame brez približevanja, na primer luknja za vijak 3 mm v velikem delu, gledanem v celoti. Prej je njen rob zmagal skoraj povsod znotraj luknje. Če želiš klikniti sam rob, za premer, nekoliko približaj.\n\nMed postavljanjem druge točke se merilni trak zdaj pripne tudi ravno vzdolž X, Y ali Z od prve, na rob ali ploskev drugega dela, ko se kazalec približa temu mestu: od konca enega dela do konca drugega meritev bere vzdolž ene osi. Vogal, ki je bližje kazalcu, še vedno zmaga."
+    ],
+    [
+      "Pripni mere na zaslon",
+      "Ob vsaki meri izbranega telesa je zdaj majhen žebljiček. Klikni ga in mera ostane na zaslonu, ko telo ni izbrano, sledi telesu, ko ga spremeniš, in se shrani z načrtom.\n\nKlikni številko pripete mere, da izbereš njeno telo, ali oranžen žebljiček, da mero spustiš. Q skrije tudi pripete mere."
+    ],
+    [
+      "Stretch v drugo smer",
+      "Stretch je vedno premaknil del na strani puščice, puščica pa je vedno kazala vzdolž osi, zato je bilo kocko mogoče podaljšati samo v desno. Pod Stretch je zdaj Flip direction: puščica se obrne in del na drugi strani ravnine se premakne v drugo smer.\n\nVrstica Align to workplane se zdaj pokaže samo, kadar je delovna ravnina premaknjena ali zasukana. Na osnovni plošči je naredila isto kot X, Y in Z."
+    ],
+    [
+      "Nobena varnostna kopija ne prepiše izgubljenih načrtov",
+      "Ko je brskalnik izgubil vsebino načrtov, njihove kartice pa so še štele oblike, so šli v vsako varnostno kopijo prazni. Urna kopija v mapo za kopije je potem po treh urah izrinila dobre starejše kopije.\n\nZdaj mapa za kopije ostane, kot je, in začetna stran to pove. Back up all take načrte najprej poimenuje in opozori, naj kopije ne shraniš čez starejšo. Obnova poimenuje načrte, ki so bili v kopiji že prazni."
+    ],
+    [
+      "Nastavitve na začetni strani",
+      "Na vrhu začetne strani, ob temi in jeziku, Settings zdaj odpre okno z nastavitvami brez odprtega načrta. Kar tam spremeniš, je tvoja privzeta vrednost za nove načrte; varnostne kopije in druge nastavitve brskalnika so enake kot v načrtu.\n\n»Ask before closing the tab« zdaj velja za ves brskalnik namesto za en načrt. Noga je krajša in ima povezavo na bližnjice na tipkovnici."
+    ],
+    [
+      "Zloži celoten trak naenkrat",
+      "V nastavitvah pod Ribbon »Fold all« zloži vsako skupino v njen en gumb naenkrat. Trak ostane kratek tudi v širokem oknu, vsaka skupina pa se odpre pod miško.\n\nPri izklopljenih Hover hints jih je zdaj mogoče izklopiti samo na delovni ravnini: trak, vrstica pogleda in okna obdržijo svoje namige."
+    ]
   ]
 }
