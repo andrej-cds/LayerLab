@@ -81,7 +81,11 @@ if (base) {
   rep('path.startsWith("/_next/static/")', `path.startsWith("${base}/_next/static/")`);
   rep("/^\\/occt\\/[^/]+\\//", `/^\\${base}\\/occt\\/[^/]+\\//`);
   rep("/^\\/fonts\\/japanese\\/[^/]+\\/[^/]+$/", `/^\\${base}\\/fonts\\/japanese\\/[^/]+\\/[^/]+$/`);
-  rep('PRECACHED.has(url.pathname) ? url.pathname : "/"', `PRECACHED.has(url.pathname) ? url.pathname : "${base}/"`);
+  if (sw.includes('PRECACHED.has(url.pathname) ? url.pathname : "/"')) {
+    rep('PRECACHED.has(url.pathname) ? url.pathname : "/"', `PRECACHED.has(url.pathname) ? url.pathname : "${base}/"`);
+  } else {
+    rep('PRECACHED.has(path) ? path : "/"', `PRECACHED.has(path) ? path : "${base}/"`);
+  }
   if (sw === before) throw new Error("sw.js ni bil spremenjen");
   writeFileSync(swFile, sw);
   console.log("sw.js prilagojen za podmapo.");

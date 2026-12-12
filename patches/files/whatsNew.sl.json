@@ -5938,5 +5938,335 @@
       "Zloži celoten trak naenkrat",
       "V nastavitvah pod Ribbon »Fold all« zloži vsako skupino v njen en gumb naenkrat. Trak ostane kratek tudi v širokem oknu, vsaka skupina pa se odpre pod miško.\n\nPri izklopljenih Hover hints jih je zdaj mogoče izklopiti samo na delovni ravnini: trak, vrstica pogleda in okna obdržijo svoje namige."
     ]
+  ],
+  "1.195.0": [
+    [
+      "Veliki meshi potrebujejo veliko manj pomnilnika",
+      "To boste najbolj opazili, če delate z velikimi uvoženimi mrežami. Izmerjeno s 500.000 trikotniki na mrežo:\n\n– Po shranjevanju, z enajstimi takimi mrežami v zgodovini: v uporabi ostane 79 MB namesto 455 MB.\n– Izvoz STL: približno tretjina pomnilnika (186 MB namesto 525 MB). Pri milijonu trikotnikov 0,3 GB namesto 1 GB.\n– Uvoz STL: manj kot polovica (121 MB namesto 270 MB).\n– Izvoz OBJ: 226 MB namesto 588 MB. Izvoz 3MF: 324 MB namesto 612 MB.\n– Zgodovina: starejši korak drži veliko mrežo v tretjini pomnilnika (11,5 MB namesto 34 MB).\n\nHitrejše je tudi: izvoz STL 4-krat, uvoz STL 2,5-krat. Datoteke so enake kot prej. Krajša pot za izvoz velja za mreže, ki stojijo ločeno in brez lukenj med njimi.\n\nPo uvozu zelo velikih mrež gumb Poenostavi zdaj odpre Poenostavi mrežo na najtežji od njih."
+    ],
+    [
+      "Hitreje: začetna stran, skice, scene in posodobitve",
+      "To so posamezni koraki, ki so postali hitrejši, ne layerling kot celota.\n\n– Začetna stran naloži približno polovico manj: 2,1 MB programske kode namesto 4,4 MB.\n– Velike skice sledijo miški: vlečenje ob številnih konstrukcijskih črtah vzame 25 ms na korak namesto 1,5 s.\n– Premik enega telesa med 500: 0,2 ms namesto 7 ms.\n– Posodobitev prenese samo to, kar se je spremenilo, ne več celotne brezpovezavne kopije do 129 MB.\n\nTudi urejevalnik ob odpiranju naloži manj."
+    ],
+    [
+      "Nov načrt iz izbora",
+      "Izbrane dele spremenite v samostojen načrt brez kopiranja in lepljenja ali podvajanja in brisanja ostalega.\n\n– V meniju z desnim klikom, v naslovni vrstici seznama objektov ali v iskalniku ukazov (Ctrl+K) izberite Nov načrt iz izbora in mu dajte ime.\n– Novi načrt obdrži samo izbrana telesa takšna, kot so, z njihovimi skupinami, mapami, nastavitvami delovnega prostora in mrežo pripenjanja, zgodovina pa se začne na novo, brez prilog, opomb in referenčnih točk.\n– Odprti načrt ostane nespremenjen, novi pa pristane tja, kamor pristanejo novi načrti."
+    ],
+    [
+      "Mape v seznamu objektov",
+      "Pri veliko objektih je seznam zdaj lažje urejati. Izberite nekaj objektov in kliknite gumb mape v naslovni vrstici ali pa z desnim klikom izberite Nova mapa iz izbora.\n\n– Mapa samo ureja seznam. Nič se ne združi in vsak objekt v njej se izbira in ureja kot prej.\n– Klik na mapo izbere vse, kar vsebuje; njeno oko in ključavnica skrijeta ali zakleneta vse skupaj.\n– Objekte povlecite noter in ven, mapo preimenujte ali jo odstranite, objekti pa ostanejo."
+    ],
+    [
+      "Nova mapa tam, kjer premikate načrt",
+      "Za načrt izberite »Premakni v«, pa mape, ki jo želite, še ni: »Nova mapa« na dnu okna jo naredi in načrt takoj postavi vanjo."
+    ],
+    [
+      "Pripni več mer: luknje v skupinah, izvrtine in izbori",
+      "– Pripeta mera dela znotraj skupine, na primer premer luknje, ostane na zaslonu, ko je skupina zaprta. Klik na število odpre skupino pri tem delu.\n– Notranji premer okrogle cevi ali obroča je mogoče pripeti.\n– Pri več izbranih telesih lahko pripnete skupno mero okoli njih."
+    ],
+    [
+      "Merilni trak: luknje se lažje ujamejo",
+      "Pri delih, polnih lukenj, kot je kolut za filament, merilni trak zdaj prezre vogale, skrite za delom, in ponudi tudi središče šestkotnih in drugih pravilnih lukenj.\n\nMeritve so narisane tanko, kot pripete mere."
+    ],
+    [
+      "Raztegni ponovi vzorec ali odstrani teksturo",
+      "Raztegni ima novo izbiro, Zapolni z, pod Razdeli.\n\n– Vzorec: ko telo podaljšate skozi satasti oprijem, narebričenje ali rebra, ne dobi več dolgih prog. layerling poišče, na kakšni razdalji se vzorec za ravnino ponavlja, vključno s premaknjenimi vrstami celic, in ga vstavi tolikokrat, kolikor gre, vsako kopijo malo raztegne, da dolžina pride natančno. Če ga ne najde, razmik nastavite ročno.\n– Zamenjaj: obdrži dolžino in odstrani teksturo. Ravnino postavite na gladek obroč in puščico usmerite proti teksturi: čez nastavljeno dolžino se telo zamenja z gladkim prerezom pri ravnini, tako da stena spet postane gladka z enakim obrisom, pripravljena za novo teksturo.\n\nRez, razvlečen rez, ostane privzet."
+    ],
+    [
+      "Votlo: lastno dno in 48 oblikovanih žepov",
+      "– Lastna debelina dna naredi dno debelejše ali tanjše od sten.\n– Škatla sprejme do 48 oblikovanih žepov namesto 12.\n– Prosti pladenj se zdaj prilega skozi odprtino zaobljene škatle."
+    ],
+    [
+      "Pokrov: klik izbokline ostanejo ob zarezah za prst",
+      "Izboklina, katere mesto leži za zarezo za prst, se zdaj premakne vzdolž svoje strani, namesto da bi bila izpuščena."
+    ],
+    [
+      "Dele stavb je mogoče razstaviti, napisi se berejo z obeh strani",
+      "– Ločeni deli razstavijo vrata, okno, izložbo ali napis na eno telo na barvo, da jih lahko samostojno prebarvate, teksturirate ali natisnete.\n– Viseči napisi lahko nosijo besedilo na obeh straneh.\n– Vrste prečk v zaliv oknu segajo na vsa tri okna."
+    ],
+    [
+      "Wall-System: Slot Back in Slot Peg",
+      "Za stene z mrežo 25 mm, katerih deli zdrsnejo navzdol na okrogle zatiče: držalo narišite na Slot Back, ustrezni Slot Peg pa privijte na steno. Testni tisk ob pravi steni je še treba narediti."
+    ],
+    [
+      "Kopiraj teksturo z Alt+C in Alt+V",
+      "Alt+C kopira teksturo izbranega telesa, Alt+V jo postavi na vsa izbrana telesa, z enim Razveljavi za vse. Utori in narebričenje zdaj gredo tudi na koničast stožec."
+    ],
+    [
+      "Cvetlični lonec: postavi vdolbine za noge",
+      "Premer kroga nog in začetni kot postavita vdolbine, kamor želite, kot odtočne luknje, od 2 mm v premeru."
+    ],
+    [
+      "Poravnaj ploskve: konci kapsul in zaobljeni vogali",
+      "Postavitev okroglega konca ene kapsule natančno čez konec druge, tudi zasukane, zdaj zahteva dva klika.\n\n– Ista os vzame okrogli konec kapsule in zaobljeni vogal kot okroglo ploskev. Prej so ravne stranice ob njem motile in nič ni bilo najdeno.\n– Točka na točko ponudi tudi sredino okroglega dela roba, na primer sredino konca kapsule. Pokažite blizu in pika jo prikaže. Tako konica ali dno stožca gre na konec kapsule, tudi če se njena konca razlikujeta po velikosti."
+    ],
+    [
+      "Metuljaste matice in zvezdasti gumbi po vaši meri",
+      "Prijem metuljaste ali zvezdaste matice je bil vedno petkrat širši od navoja. Zdaj ga oblikujete sami, navoj ostane, kot je.\n\n– Metuljasta matica: razpon in širina kril.\n– Zvezdasta matica: premer gumba, konice (3 do 12) in širina zarez.\n– Vijaki z metuljasto ali zvezdasto glavo: tudi širina, konice in zareze, glava pa je lahko manjša kot prej."
+    ],
+    [
+      "Zgoraj ostane zgoraj: puščice vrtenja s ploščo",
+      "Ukrivljene puščice se vrtijo skupaj z obliko, zato na nagnjenem telesu ne kažejo več v smer plošče.\n\nNastavitve zdaj imajo »Puščice vrtenja ostanejo s ploščo«: puščice se vrtijo okoli osi plošče, številka, vtipkana pri puščici, pa zavrti obliko za toliko. Ročaji velikosti ostanejo z obliko. Izklopljeno je, dokler tega ne nastavite."
+    ],
+    [
+      "Gridfinity: pladnji, ki se zlagajo",
+      "Pod višino pladnja je stikalo »Rob za zlaganje«. Pladnju da zložljiv rob posode in votlo nogo, tako da pladenj ali posoda njegove velikosti stoji v njegovem robu in ne drsi.\n\nNoga je debela le toliko kot stena in teče naprej pod odprto stranjo, tako da pladenj, odprt spredaj, stoji na zaprtem."
+    ],
+    [
+      "Kabelski kanal obide proste luknje",
+      "Luknja, postavljena čez telo, a še ne združena z njim, se zdaj ohrani prosta od kanala."
+    ],
+    [
+      "Izvoz: ohrani prekrivajoča se telesa, kot so",
+      "Kjer se telesa prekrivajo, STL, 3MF ali OBJ združi tista iste barve, pri dveh barvah pa prejšnje pusti prostor poznejšemu, tako da noben prostor ne pripada dvema telesoma. To je prav za tiskanje, a zareže v telo, ki ga želite celega, za drug program ali kot dele, ki gredo drug skozi drugega.\n\nOkno izvoza ima zdaj polje »Ohrani prekrivajoča se telesa, kot so«: vsako telo je zapisano celo, kot stoji, v svoji barvi. Luknje še vedno režejo. Programi za rezanje lahko opozorijo na prekrivanje; polje je izklopljeno, dokler ga ne vklopite."
+    ],
+    [
+      "Skenirane slike pridejo v pravi velikosti",
+      "Pustite širino pri uvozu prazno in PNG ali JPG z ločljivostjo skeniranja je tako širok kot na papirju. Datoteke z računalnika lahko tudi povlečete na 3D pogled."
+    ],
+    [
+      "Tipke na začetni strani ne spreminjajo več načrta",
+      "Na začetni strani so Delete, Ctrl+Z ali črka orodja še vedno segli do nazadnje odprtega načrta za njo in ga neviden spremenili. Zdaj tipke urejevalnika delujejo samo, ko je urejevalnik spredaj.\n\nEscape odloži merilni trak, prerez ali okno orodja in obdrži izbor, Ctrl+S shrani iz vodnika in drugih oken, [ in ] pa nastavita velikost čopiča tudi z AltGr."
+    ],
+    [
+      "Manjši popravki",
+      "– Zaklenjena skupina zdaj pove, zakaj je ni mogoče razdružiti.\n– Zasuk okroglega telesa, ki ga ni videti, je razložen.\n– 3D miška premika pogled le, ko je layerling spredaj.\n– Starejše različice se spet pomikajo.\n– Skupina v skupini ne riše več črte čez ravno vrhnjo ploskev."
+    ]
+  ],
+  "1.196.0": [
+    [
+      "Nova oblika: objemka za cev",
+      "Pod Povezave: ovije cevi in palice od 4 do 200 mm, v enem kosu z režo ali kot dve polovici z dvema vijakoma. Prehodna luknja, žep za glavo in žep za šesterokotno matico sledijo M3 do M8, plošča pa pove, kateri vijak in matico kupiti."
+    ],
+    [
+      "Nova oblika: okenski okvir",
+      "Za modele stavb, pod Arhitektura: izberite odprtine vodoravno in navpično, rob in pregrado v mm. Odprtine ostanejo enake, tudi po spremembi velikosti."
+    ],
+    [
+      "Površinska tekstura: enakomerno razporejena po krogli",
+      "Novo ob »Okoli osi«, »Vsenaokoli« in »Ravno, vzdolž osi«: »Enakomerno razporejeno«. Satovje, izbokline, celice, kovano in topografsko niso več stisnjeni na vrhu krogle, ampak so tam enako veliki kot okoli sredine. Z »Vrh gladek do« na 0 vzorec doseže sam vrh."
+    ],
+    [
+      "Privijani pokrov: odprto skozi kot navojni obroč",
+      "Z Odprto skozi (navojni obroč) luknja čepa gre naprej skozi ploščo. Kosi cevi se nato privijejo drug v drugega, cev pa ostane odprta vse do konca."
+    ],
+    [
+      "Voronoi stena brez podpor",
+      "Votlenje z odprto steno zdaj ponuja Natisljivo brez podpor: vsaka celica se zgoraj konča v konici."
+    ],
+    [
+      "Več žepov za magnete v vrsti",
+      "Žep za magnet in navojni vložek ostaneta odprta za naslednje mesto, dokler ne kliknete Končano. Začnete ju lahko tudi brez izbora."
+    ],
+    [
+      "Poravnaj okvir na ploskev",
+      "Ob »Vzemi kot nič« v kartici Rotacija »Poravnaj okvir na ploskev« omogoča klik na ravno ploskev mreže ali navadne skupine, tako da se njen okvir, ročaji velikosti in koti poravnajo s to ploskvijo brez premika telesa, tudi kadar njegovi koti trenutno kažejo 0, na primer po razdelitvi nagnjenega dela."
+    ],
+    [
+      "Deli stavb: prečke, ki se natisnejo tudi, ko so majhne",
+      "Okna in vrata s prečkami imajo zdaj Širino prečke. Nastavite 0,8 do 1 mm za šobo 0,4 mm in natisnejo se tudi na drobnem oknu."
+    ],
+    [
+      "Odstrani teksturo z Alt+X",
+      "Ob kopiranju in lepljenju ima meni z desnim klikom zdaj Odstrani teksturo, tudi za več teles hkrati."
+    ],
+    [
+      "Vaza: zakaj odtočne luknje manjkajo",
+      "Kadar odtočne luknje ne ustrezajo dnu, je razlog zdaj naveden tik pod nastavitvami lukenj. Tudi noge in vdolbine za noge se pojasnijo same."
+    ],
+    [
+      "Jasnejše vloge v Izreži in Prebij",
+      "Obe okni orodij zdaj prikažeta vsako telo z barvno piko in krepkim imenom v navadnem besedilu. Izreži poimenuje vlogi Ostane, kot je in Dobi votlino, Zamenjaj pa je gumb z robom in namigom."
+    ],
+    [
+      "openGrid: plošče in zaskoki",
+      "Dva nova dela, zgrajena po objavljenih merah openGrid: plošča v celih celicah, Polna ali Lite, in zaskok, na katerem narišete svoje držalo."
+    ],
+    [
+      "T-sponke za Nordic Board",
+      "Nova sta T-sponka in njen sedež: natisnite dele brez kavljev, potisnite sponko skozi in jo četrt obrata zasukajte. Tudi poravnana različica."
+    ],
+    [
+      "Razdeli Nordic Board za vašo tiskalno ploščo",
+      "Velike plošče se režejo med režami na kose, ki se prilegajo plošči in se držijo skupaj z lastovičjimi repi. Reže je zdaj mogoče tudi posneti."
+    ],
+    [
+      "Skica: obnaša se kot 3D pogled",
+      "Oblike iz menija Oblike sledijo kazalcu kot predogled, ko je vklopljeno postavljanje s klikom (Cruise), in po dodajanju ostanejo izbrane. Alt med vlečenjem ročaja spremeni velikost okoli središča, Shift-klik znotraj zaprte oblike ali Shift-vlečenje okvirja doda k izboru, premik izbora pripenja tudi njegove točke in središča drugih zaprtih oblik, Naredi vzporedno / pravokotno pa zavrti zaprto obliko kot celoto. Med risanjem puščične tipke premikajo naslednjo točko, Enter jo postavi."
+    ],
+    [
+      "Skica: ločeni Bezierjevi ročaji med risanjem in za več točk",
+      "Novo stikalo »Ločeni Bezierjevi ročaji« v skupini Riši takoj začne nove vlečene Bezierjeve točke z neodvisnimi ročaji – simetrično povlečenimi med vlečenjem, nato nastavljivimi na vsaki strani posebej – in si to zapomni med sejami. »Razdeli« v vrstici izbora zdaj razdeli tudi ročaje več izbranih točk ali črt naenkrat, v enem koraku razveljavitve, ne da bi spremenil obliko."
+    ],
+    [
+      "Skica: poševni rez in zaobljenje si zapomnita velikost",
+      "Polje se začne z velikostjo, ki ste jo uporabili nazadnje. Isti poševni rez na naslednjem vogalu: kliknite ga, izberite Poševni rez, pritisnite Enter."
+    ],
+    [
+      "Gridfinity: en kos na tiskalno ploščo",
+      "Razdeli, da se prilega tiskalniku, ima novo stikalo »En kos na tiskalno ploščo«. Vsak kos nato leži na sredini svoje tiskalne plošče, zasukan za četrtino tam, kjer se prilega le tako: najprej prazne tiskalne plošče, nato nove, s ključi, sponkami in trakovi okoli njih ali na nadaljnjih ploščah.\n\nZa tisk iz ene datoteke v OrcaSlicer izvozite vse plošče v en 3MF in tam uporabite Razporedi: prevelike kose postavi po enega na ploščo."
+    ],
+    [
+      "Mirnejša začetna stran: ščit za varnostno kopijo",
+      "Medtem ko teče varnostno kopiranje v vašo mapo, zeleni ščit ob Nastavitvah nadomesti vrstico; klik pokaže čas zadnje varnostne kopije. Ko je treba kaj pogledati, ščit postane rdeč in opozorilo se pokaže nad načrti. Noga zdaj stoji na dnu okna."
+    ],
+    [
+      "Popravljeno: izvoz, shranjevanje, tiskalne plošče in več",
+      "– Nekaterih uvoženih mrež z luknjami ni bilo mogoče izvoziti: streha s 111.000 trikotniki je zdaj narejena v približno 2 sekundah, prej je izvoz obupal po 3 minutah.\n– Pri zelo dolgih imenih datotek okno za shranjevanje spet zapiše datoteko.\n– Razporedi izbor na ploščah ostane na plošči, na kateri delate.\n– Površinska tekstura na združenih telesih ne pušča več šiva na stiku.\n– Ločeni deli ohranijo skice telesa skice, ki mu je bila spremenjena velikost.\n– Kratek obrat z desnim gumbom miške ne odpre več menija.\n– Polpete: z lastno figuro širina vrstice zdaj drži tudi med vrstami.\n– Poleg tega veliko manjših popravkov, veliki izbori pa se odzivajo hitreje."
+    ]
+  ],
+  "1.197.0": [
+    [
+      "Podložka v Povezavah in profili za ravno cev",
+      "Ploščata podložka ISO 7089 ima zdaj svojo kartico v razdelku Povezave (od M6 naprej), navadna cev pa ne kaže več seznama velikosti podložke. Ravna cev dobi enaki izbiri Profil in Notranji profil kot ukrivljena cev – Okrogel, Kvadraten, Šesterokoten in Osemkoten (merjeno čez ploskvi) ter znotraj tudi Brez (polno) – tako lahko šesterokotne cevi z okroglo izvrtino gradite neposredno kot natančna CAD telesa."
+    ],
+    [
+      "Wall-System: Nordic Joiner za dve končani plošči",
+      "Nov del Wall-Systema, Nordic Joiner, je ploščata plošča, ki sedi za stikom dveh končanih ploščic z luknjami (IKEA plošče ali Nordic Board, natisnjene ločeno). Njegovi zatiči gredo od zadaj v reže obeh plošč in se končajo poravnano s sprednjo stranjo, tako da plošči ostaneta poravnani in reže ohranijo eno mrežo čez stik. V inšpektorju nastavite velikost, debelino plošče, debelino spojke in prostor na stran; tiska se ležeče brez podpor."
+    ],
+    [
+      "Deli stavb: vsaka ploščica sloga kaže, koliko delov vsebuje",
+      "Knjižnica delov stavb kaže eno ploščico na slog, zato je bilo videti, kot da je delov devet namesto 60. Vsaka ploščica zdaj nosi število svojih delov v kotu slike, njen namig pa to pove z besedami, ob skupnih 60."
+    ],
+    [
+      "Zaobljenje in poševni rez: izberite ploskev in vzemite vse njene robove",
+      "Okno Zaobljenje in Poševni rez ima zdaj gumb »Izberi ploskev« ob gumbih za hitri izbor. Vklopite ga in kliknite katero koli ploskev – na primer notranje dno škatle z veliko luknjami – da izberete vse njene ostre robove naenkrat, tako zunanji rob kot vse luknje v njej. S Shift ali Ctrl dodate ali odstranite robove ploskve, z Esc ali ponovnim klikom na gumb pa se vrnete na izbiranje posameznih robov."
+    ],
+    [
+      "Odmik telesa: izvirnik postane luknja, odmaknjena kopija ostane polna",
+      "Ko je v oknu Odmik telesa obkljukano »Ohrani izvirnik«, zdaj lahko izbirate med »Dodano telo je luknja« (kot prej) in »Dodano telo je polno, izvirnik postane luknja«. Ko najprej oblikujete izrez – na primer telo računala ali orodja – ga v polnem načinu povečate, izvirnik postane luknja in zunanje telo se doda okoli njega v enem koraku, pripravljeno za izrez ali združitev."
+    ],
+    [
+      "Pogled zgodovine: skok neposredno v katero koli stanje",
+      "Vrstica pogleda zgodovine ima zdaj gumb »Pojdi v to stanje«. Z drsnikom ali seznamom korakov izberite prejšnji (ali razveljavljeni) korak in kliknite: pogled se zapre in to stanje takoj postane trenutni načrt, kot bi pritisnili Razveljavi ali Uveljavi ustrezno število krat. Seznam zgodovine ostane nedotaknjen, zato Uveljavi in Razveljavi še vedno dosežeta vse preskočene korake."
+    ],
+    [
+      "Razdeli: premikanje ravnine s puščičnimi tipkami",
+      "Ko je Razdeli ali Raztegni odprto, puščične tipke premikajo ravnino reza vzdolž njene osi za isti korak mreže pripenjanja kot premikanje telesa: Levo in Dol proti nižjim položajem, Desno in Gor proti višjim, s Shift za grobi korak in Alt za fini. Držanje tipke gladko premika ravnino do koncev telesa, ne da bi se dotaknilo zgodovine razveljavitev, dokler ne uveljavite."
+    ],
+    [
+      "Razdeli: zamenjaj, katera polovica dobi zatiče in katera luknje",
+      "Okno Razdeli ima zdaj gumb »Zamenjaj strani«, ki zavrti ravnino reza za 180°, ne da bi jo premaknil. Pri povezovalnikih Čepi, Rob ali Lastovičji rep polovici zamenjata, katera nosi zatiče, rob ali jezik in katera dobi luknje, vdolbino ali utor, predogled pa se takoj posodobi. Ponoven pritisk vrne nazaj."
+    ],
+    [
+      "Razdeli: Prilagodi tiskalniku razreže velik del na kose, ki se prilegajo plošči",
+      "Razdeli ima tretji način ob Razdeli in Raztegni: Prilagodi tiskalniku. Del, ki je prevelik za vaš tiskalnik, razreže na čim manj kosov, ki se prilegajo plošči, v X, Y in Z hkrati. Plošča je vzeta iz tiskalnika v nastavitvah načrta ali pa za ta rez nastavite širino, globino (ali premer), višino in rob. Povezovalniki se držijo stran od križajočih se rezov, na pravokotni plošči pa se preizkusi tudi del, zasukan za 90°."
+    ],
+    [
+      "Gridfinity: zamenljive oznake",
+      "Police za oznake posode lahko sprejmejo ločeno natisnjeno oznako: vklopite »Zamenljive oznake« pod nastavitvami vogalov polic. Vsaka polica s prostorom ima nato v vrhu režo, odprto na sprednjem robu, z majhnim robom čez vsak konec. Oznako potisnite od spredaj, z njenima koncema pod robovoma, in drži sama.\n\n»Dodaj oznake« položi eno za vsako režo pred posodo, debelo 1 mm, z besedilom police na njej kot samostojnim delom, pripravljenim za drugo barvo."
+    ],
+    [
+      "Površinska tekstura: Naguban lak",
+      "Nov površinski vzorec, Naguban lak: fini, vijugasti grebeni, ki jih naguban lak pusti na pokrovu ventila ali starem ohišju instrumenta, gosto zbrani in tekoči v vse smeri. Tako kot Zrnatost ne potrebuje projekcije, zato ni šiva ali raztezanja. Širina, profil in številka razporeditve delujejo kot pri drugih vzorcih."
+    ],
+    [
+      "Površinska tekstura: Samodejno enakomerno razporedi vzorce po krogli",
+      "Z »Položeno na« na »Samodejno« so satovje, izbokline, celice, kovano in topografsko zdaj enakomerno razporejeni po krogli, polkrogli, elipsoidu, paraboloidu ali kupolasti kapsuli, namesto da bi bili stisnjeni v zvezdo na vrhu. Valji, cevi, skodelice, škatle in usmerjeni vzorci ohranijo prejšnjo razporeditev."
+    ],
+    [
+      "Hitrejši izvoz pobarvanih delov, stabilnejši uvozi",
+      "Izvoz velikega pobarvanega dela se ne zatika več: s 60.000 pobarvanimi trikotniki je razvrščanje barv trajalo več sekund, zdaj le nekaj milisekund. V skici s tisoči izbranih točk sta izbiranje in lebdenje približno 23-krat hitrejša (18 namesto 420 ms, izmerjeno). Razdeli, da se prilega okrogli plošči, ne reže več dela, ki se krogu prilega takšen, kot je. Pokvarjene ali veliko prevelike datoteke DXF, SVG, OBJ in 3MF so zavrnjene s sporočilom, namesto da bi zamrznile stran. Shranjevanje starejšega projekta .skf nazaj na strežnik spet deluje, Esc v poljih Razdeli pa zapusti polje, tako da puščične tipke spet premikajo ravnino."
+    ],
+    [
+      "Ulomki v vsotah, ohranjene natančne vrednosti, strehe kot natančna telesa",
+      "Vnos razlike z ulomkom v polje velikosti spet izračuna pravilno: 100 - 10/2 da 95 in 2 - 5/8 da 1⅜, medtem ko 1-5/8 in 1 5/8 še vedno pomenita 1⅝. Tabuliranje skozi polje v oknih zaobljenja, zračnosti ali razdelitve ohrani natančno vrednost namesto zaokrožene. Dvokapna streha in zožen okenski okvir sta zdaj natančni telesi za izvoz STEP in orodje za robove, telesa, obnovljena s teksturo ali odmikom, pa ostanejo v svoji mapi seznama objektov."
+    ],
+    [
+      "Slikanje z lasom na velikih mrežah 20-krat hitrejše, stabilnejše cevi in izvozi",
+      "Nekateri posamezni koraki na velikih telesih potrebujejo veliko manj dela (ne layerling kot celota):\n– Slikanje z lasom ali magnetnim lasom na mreži s 450.000 trikotniki: približno 20-krat hitreje (1,4 namesto 32 sekund, izmerjeno).\n– Predogledi zaobljenja in poševnega reza na mrežnem telesu z 20.000 ploskvami: približno 10-krat manj preverjanja na korak (86 namesto 880 ms, izmerjeno).\n– Odpiranje skice ob veliki mreži in listi DXF s stotinami lukenj: 4 do 10-krat hitreje.\n\nProfilirane ravne cevi ohranijo notranje vogale znotraj stene in v STEP zapišejo isto odprtino, kot jo kažejo. Posoda Gridfinity ali plošča Wall-System ne izgine več in ne izgubi lukenj, kadar se datoteka izvozi takoj po preklicanem preverjanju. Skupina s spremenjeno velikostjo in zasukanimi deli se v STEP izvozi, kot je narisana, skupina z izvrtino cevi ohrani osrednji steber, 2D risba pa ne kaže več skritih črt znotraj prekrivajočih se teles. Zaklenjenih teles skice ni več mogoče odpreti za urejanje, dvoklik za zaprtje magnetnega laso ne odpre več skice ali skupine, Esc v igralnem polju tiskalnika ali vprašanju za brisanje v pogledu zgodovine pa samo prekliče to."
+    ]
+  ],
+  "1.198.0": [
+    [
+      "Nova oblika: lestev s kletko za modele silosov in cistern",
+      "Pritrjena lestev s tirnicama, prečkami, stenskimi nosilci in varnostno kletko iz obročev in navpičnih palic, za modele silosov, cistern in industrijskih stavb. Najdete jo v knjižnici pod Arhitektura. Stoji pokonci s steno za njo in pride kot eno združeno telo.\n\nVišina okvirja je višina lestve: višja lestev dobi več prečk in obročev. V nastavitvah določite svetlo širino, število prečk in obročev, globino od stene in višine obročev. Plošča opozori, kadar kaj ne ustreza ali bi bilo tanjše od črte šobe 0,4 mm."
+    ],
+    [
+      "Novo: Nordic Edge Joiner, sponka čez rob dveh plošč",
+      "Nova sponka za Wall-System, ki spoji dve končani plošči, ne da bi vzela katero od njunih rež. Nordic Joiner drži dve plošči z zatiči v njunih režah; Edge Joiner zdrsne čez zunanji rob obeh plošč, kjer se stikata, napol na vsako, tako da ostaneta poravnani in njuna roba v liniji.\n\nDve na zgornjem in spodnjem robu držita plošči ena ob drugi; zasukani za četrtino, na stranskih robovih, plošči ena nad drugo. Širina vzdolž roba, višina hrbta, debelina plošče in prostor se nastavijo v nastavitvah. Tiska se ležeče na mostu brez podpor."
+    ],
+    [
+      "Nova oblika: VESA plošča (75 in 100)",
+      "Dve novi kartici v knjižnici pod Sistemi in predloge: VESA plošča 75 × 75 in VESA plošča 100 × 100. Ploščata plošča s štirimi luknjami montažnega vzorca VESA MIS-D za monitorje in zaslone, 75 ali 100 mm od središča do središča, za vijake M4.\n\nV nastavitvah izberete vzorec lukenj, širino in dolžino plošče, njeno debelino (sprva 5 mm), premer luknje (sprva 4,5 mm, vijak M4 s prostorom za tisk) in polmer vogalov. Luknje ostanejo na natančnem vzorcu okoli sredine plošče pri vsaki velikosti. Najprej natisnite testno ploščo: koliko prostora potrebuje vijak M4, je odvisno od vašega tiskalnika."
+    ],
+    [
+      "Kabelski kanal: okrogel, kvadraten ali ploščat utor, izhod na višini vhoda",
+      "Kabelski kanal zdaj omogoča izbiro prereza: Okrogel, Kvaden ali ploščat Utor z lastno debelino in širino, za trakasti kabel, trak, vrvico ali trak za medaljo. Utor leži ploščato pri vhodu, »Postavi utor pokonci« pa ga obrne na rob. Z »Izhod na višini vhoda« se izhod premakne gor ali dol po svoji ploskvi na višino vhoda, tako da kanal skozi steno pride ven vodoravno. Oglati prerezi se prilegajo tudi skozi tanke dele. Za to ukrivljena cev uporablja pravokotni profil, kot natančno CAD telo."
+    ],
+    [
+      "OO med modelnimi merili",
+      "Pod Merilo v odstotkih, Modelno merilo je zdaj med merili tudi britanska modelna železniška širina OO (Hornby, Triang): 4 mm na čevelj, 1:76,2, med H0 in 0. Gumbi nastavijo samo razmerje, širina tira ne igra vloge."
+    ],
+    [
+      "Ovij okoli valja zdaj pokaže valj",
+      "Ko je kartica Ovij okoli valja odprta, za obliko stoji prosojen moder valj s premerom, ki ste ga nastavili, natanko tam, kjer bo stala ovita oblika. Sledi premeru, Polnemu krogu in Navznoter, tako da vam ni več treba ugibati, kako velik je valj ali kam bo pristal rezultat. To je samo pomoč očesu in nikoli ni del modela."
+    ],
+    [
+      "Predogled pokrova pokaže klik izbokline in zarezo za prst na strani škatle",
+      "Kar je za pokrov izrezano iz telesa, je narisano temneje in vidno skozi steno. Stran škatle zato zdaj kaže, kje se izbokline pokrova zaskočijo in kje prst dvigne pokrov, kot je to že kazala stran pokrova."
+    ],
+    [
+      "Razdeli: čepi se ne skrivajo več v kosih",
+      "Vsak rez postavi svoje proste čepe ob kos, ki ga je odrezal. Če pasove prejšnje razdelitve razdelite znova, so čepi prvega pasu lahko pristali znotraj drugega, nižje od plošče in zato izven pogleda: nekateri so se zdeli manjkajoči. Po razdelitvi se čep, ki leži znotraj drugega telesa, zdaj premakne v prosto vrsto desno od vsega, 3 mm narazen."
+    ],
+    [
+      "Razdeli in Raztegni: sporočilo o napaki ostane v pogledu z gumbi",
+      "V plošči Razdeli in Raztegni je sporočilo, zakaj nekaj ni mogoče, stalo čisto na dnu in se je pokazalo šele po pomiku navzdol. Klik na Raztegni se je zato zdel brez učinka. Sporočilo zdaj stoji tik nad gumbi in tam ostane v pogledu."
+    ],
+    [
+      "Obrni krivuljo: ukrivi krivo črto na drugo stran",
+      "Krivulja črta ukrivi stran po pravilu, ki je na odprti črti ali sledeni sliki pogosto napačna stran. Izbrana ukrivljena črta v skici ima zdaj gumb Obrni krivuljo: oba ročaja se prezrcalita čez črto med njenima koncema, tako da ista krivulja ukrivi na drugo stran, v enem koraku razveljavitve."
+    ],
+    [
+      "Ukrivljeno besedilo pokaže svoj krog",
+      "Izbrano ukrivljeno besedilo zdaj kaže tanek moder krog z majhnim križcem na sredini: krog, po katerem teče njegova osnovna črta. Pomaga pri centriranju besedila na okrogel predmet in iskanju polmera, ki ustreza, ter sledi polmeru, ko ga spreminjate. To je samo pomoč očesu in nikoli ni del modela."
+    ],
+    [
+      "Premakni več načrtov naenkrat v mapo",
+      "Na začetni strani ima vrstica nad seznamom po Izberi nov gumb Premakni v …. Obkljukajte načrte, ki jih želite premakniti, pritisnite ga in izberite mapo (ali vrhnjo raven) v istem oknu, ki ga uporablja meni kartice. Lahko tudi naredi novo mapo in jih takoj postavi vanjo. Doslej je bilo treba vsak načrt premakniti posebej."
+    ],
+    [
+      "Razlage za i, nastavitve Gridfinity v skupinah",
+      "Razlaga pod nastavitvijo je zdaj skrita za majhnim i ob njenem imenu, zato dolge plošče niso več stena besedila. Posoda Gridfinity na vrhu ohrani velikost, stene, dno in žlebove za prste; rob z magneti in vogali, police za oznake, odprte strani in previs so vsak v skupini, ki se odpre na naslovu."
+    ],
+    [
+      "Vtipkan kot vrtenja obrne okoli lastne osi puščice",
+      "Klik na puščico vrtenja in vtipkan kot sta lahko zavrtela telo okoli napačne osi, če je bilo prej zavrteno okoli druge osi, medtem ko je bilo vlečenje puščice pravilno. Vtipkan kot zdaj obrne okoli lastne osi puščice, kot to naredi vlečenje, nespremenjeno polje pa ne obrne nič."
+    ],
+    [
+      "Kot poševnega reza kaže decimalke",
+      "Polje kota orodja za poševni rez je ohranilo 22,5°, a kazalo 23. Zdaj kaže do dve decimalki: 22,5 ali 11,25 se preberejo, kot so vtipkani."
+    ],
+    [
+      "Pripenjanje pivota na finih mrežah 5-krat hitrejše, snopi se izvozijo, kot so narisani",
+      "Nekateri posamezni koraki na velikih telesih potrebujejo veliko manj dela (ne layerling kot celota):\n– Shift-vlečenje pivota vrtenja čez ukrivljeno mrežo z 200.000 trikotniki: približno 5-krat hitreje (pod 1 namesto 4,6 sekunde za 20 faset, izmerjeno).\n– Preverjanje zaprte mreže s 120 notranjimi votlinami: približno 8-krat hitreje (0,46 namesto 3,8 sekunde, izmerjeno).\n– Prvo shranjevanje potem ko je bila velika mreža v starem koraku razveljavitve ohranjena manjša: približno 25-krat hitreje (pod 10 namesto 140 ms, izmerjeno).\n– Podatki o previsu z 200 telesi na plošči: približno 3-krat hitreje.\n\nLuknja znotraj snopa ne reže več snopovih lastnih delov v STL, 3MF, OBJ, SVG in 2D risbi. Zamenjaj strani ohrani ravnino razdelitve na mestu po nagibu, raztegnjeno telo ohrani svoje povezave in mapo, dodatki vaze pa sledijo zasukani ali zrcaljeni vazi. Datoteke SVG s slogovnimi razredi ali izrezovalnimi potmi se uvozijo, kot izgledajo, 3MF ali OBJ s praznim označevalnim delom pa se še vedno odpre. »Ena datoteka na ploščo« se ustavi pri neuspeli plošči, namesto da bi shranila delni ZIP. Pogled zgodovine zapre vsako odprto okno orodja, Esc v skupini orodne vrstice ali opombi o varnostni kopiji pa ne spusti več orodja za njima."
+    ]
+  ],
+  "1.199.0": [
+    [
+      "Vhodne stopnice za modele stavb",
+      "V knjižnici pod Hiše in deli stavb je nova oblika, Vhodne stopnice: kratek niz stopnic s podestom pri dvignjenih vratih. Nastavite višino do praga, število vzpon, širino in globini; podest ostane, kjer je. Izberite polni beton ali odprt les na nosilcih, z ograjo na eni strani, na obeh ali brez."
+    ],
+    [
+      "Cona ohrani obliko: deli, ki obdržijo velikost",
+      "Preprosto telo, kot je valj, v njegovih lastnostih preklopite na Cono ohrani obliko. Kjer sega v drugo telo, ta del obdrži svojo natančno velikost, ko telo povečate ali pomanjšate v odstotkih, ga raztegnete, zožite ali zasukate. Luknja za vijak, navoj ali oznaka ostane, kakršna je, medtem ko se ohišje okoli spreminja, okrogla telesa pa ostanejo okrogla."
+    ],
+    [
+      "Nordic Board: odprti robovi",
+      "Nordic Board ima štiri nova stikala za odpiranje robov. Odprt rob se konča s polovičnimi režami, naslednja plošča pa drži druge polovice, tako da plošče, postavljene rob ob rob, naredijo eno steno brez roba in reže tečejo enakomerno čez šiv."
+    ],
+    [
+      "Reliefni odtis: ostrejši žigi in matrice",
+      "Kalup in matrica naredi boljše reliefne žige. Mojster brez previsa spodaj, kot je kovanec, besedilo ali logotip, stoji na žigu, kot je, z ostrimi robovi. Stopničasti reliefi dobijo natančno matrico, nova nastavitev Podrobnost pa naredi proste reliefe finejše."
+    ],
+    [
+      "VESA plošča: ena kartica, vzorec v nastavitvah",
+      "Knjižnica nima več dveh kartic za VESA ploščo. Je ena, VESA plošča, ki se začne z vzorcem 75 × 75 mm. Pod Vzorec lukenj v njenih nastavitvah preklopite na 100 × 100 mm, plošča pa zraste ali se skrči. Že postavljene plošče ostanejo, kot so."
+    ],
+    [
+      "Votli prehodi se ne tiskajo več s tankimi stenami",
+      "Prehod iz dolgega ploščatega pravokotnika v krog, izdolben z orodjem Votlo, je lahko dobil mesta v tisku, kjer je bila stena skoraj izginula, čeprav je bilo telo samo v redu. Mreža, ki gre v program za rezanje, zdaj povsod sledi površini, zato Preverjanje tiska najde steno, ki ste jo zahtevali. Prehodi, izdolbeni prej, so v redu, ko jih izdolbete znova."
+    ]
   ]
 }

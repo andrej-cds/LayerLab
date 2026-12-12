@@ -80,9 +80,9 @@ export const edits = [
     name: "Nadzorna plošča: uvoz mostu",
     file: "apps/web/src/app/page.tsx",
     marker: 'from "@/lib/desktopBridge"',
-    find: ' } from "@/lib/projectBackup";',
+    find: ' } from "@/lib/projectBackupNames";',
     replace:
-      ' } from "@/lib/projectBackup";\nimport { useDesktopBridge } from "@/lib/desktopBridge";',
+      ' } from "@/lib/projectBackupNames";\nimport { useDesktopBridge } from "@/lib/desktopBridge";',
   },
   {
     name: "Nadzorna plošča: kavelj mostu",
@@ -183,7 +183,7 @@ export const edits = [
   {
     name: "Podmapa: drugi pogled iz podmape",
     stage: "podmapa",
-    file: "apps/web/src/components/workplane/SecondViewWindow.tsx",
+    file: "apps/web/src/components/workplane/secondViewWindowSupport.ts",
     marker: "NEXT_PUBLIC_LAYERLING_BASE",
     find: 'const VIEW_PAGE = "/view.html";',
     replace: 'const VIEW_PAGE = `${process.env.NEXT_PUBLIC_LAYERLING_BASE ?? ""}/view.html`;',
@@ -401,8 +401,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/components/WorkplaneViewport.tsx",
     marker: "touchRotateRef.current && !event.ctrlKey",
-    find: "      // The right button turns the view; only a press that is let go where it\n      // started opens the menu (finishDrag).",
-    replace: "      if (event.pointerType !== \"touch\" && event.button === 0 && touchRotateRef.current && !event.ctrlKey && !event.metaKey) {\n        return;\n      }\n      // The right button turns the view; only a press that is let go where it\n      // started opens the menu (finishDrag).",
+    find: "      // The right button turns the view; only a press that stayed within a few\n      // pixels and was not ended by the hanging-drag guard opens the menu",
+    replace: "      if (event.pointerType !== \"touch\" && event.button === 0 && touchRotateRef.current && !event.ctrlKey && !event.metaKey) {\n        return;\n      }\n      // The right button turns the view; only a press that stayed within a few\n      // pixels and was not ended by the hanging-drag guard opens the menu",
   },
   {
     name: "Slovenščina: prva v seznamu jezikov",
@@ -537,7 +537,7 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/app/page.tsx",
     marker: 'className="cds-letters"',
-    find: '<span className="dashboard-brand-name">layerling</span>',
+    find: '<span className="dashboard-brand-name">layerling<span className="brand-tld">.com</span></span>',
     replace: '<span className="dashboard-brand-name">LayerLab by <img className="cds-letters" src="/assets/layerling/cds-letters.svg" alt="CDS" style={{ display: "inline-block", height: "0.74em", width: "auto", verticalAlign: "-0.05em", marginLeft: "0.1em" }} /></span>',
   },
   {
@@ -545,7 +545,7 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/app/page.tsx",
     marker: '<img src="/assets/layerling/layerling-logo.svg" alt="LayerLab by CDS" />',
-    find: '<img src="/assets/layerling/layerling-logo.svg" alt="" />\n          <span className="dashboard-brand-text">',
+    find: '<img src={brandLogoSrc} alt="" />\n          <span className="dashboard-brand-text">',
     replace: '<img src="/assets/layerling/layerling-logo.svg" alt="LayerLab by CDS" />\n          <span className="dashboard-brand-text">',
   },
   {
@@ -553,7 +553,7 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/components/workplane/SecondaryToolbar.tsx",
     marker: 'className="cds-letters"',
-    find: '<span className="toolbar-brand-name">layerling</span>',
+    find: '<span className="toolbar-brand-name">layerling<span className="brand-tld">.com</span></span>',
     replace: '<span className="toolbar-brand-name">LayerLab by <img className="cds-letters" src="/assets/layerling/cds-letters.svg" alt="CDS" style={{ display: "inline-block", height: "0.74em", width: "auto", verticalAlign: "-0.05em", marginLeft: "0.1em" }} /></span>',
   },
   {
@@ -561,7 +561,7 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/components/workplane/SecondaryToolbar.tsx",
     marker: 'alt="LayerLab by CDS" />',
-    find: '<img src="/assets/layerling/layerling-logo.svg" alt="Layerling" />',
+    find: '<img src={brandLogoSrc} alt="Layerling" />',
     replace: '<img src="/assets/layerling/layerling-logo.svg" alt="LayerLab by CDS" />',
   },
   {
