@@ -83,6 +83,8 @@ if (base) {
   rep("/^\\/fonts\\/japanese\\/[^/]+\\/[^/]+$/", `/^\\${base}\\/fonts\\/japanese\\/[^/]+\\/[^/]+$/`);
   if (sw.includes('PRECACHED.has(url.pathname) ? url.pathname : "/"')) {
     rep('PRECACHED.has(url.pathname) ? url.pathname : "/"', `PRECACHED.has(url.pathname) ? url.pathname : "${base}/"`);
+  } else if (sw.includes('PRECACHED.has(html) ? html : "/"')) {
+    rep('PRECACHED.has(html) ? html : "/"', `PRECACHED.has(html) ? html : "${base}/"`);
   } else {
     rep('PRECACHED.has(path) ? path : "/"', `PRECACHED.has(path) ? path : "${base}/"`);
   }

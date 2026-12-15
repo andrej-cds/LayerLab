@@ -37,6 +37,13 @@ const TOOL_LABEL_TEXTS = {
   tr: ["Düğme adları", "Yalnızca simgeler", "Simgeler ve adlar", "Yalnızca adlar"],
   "zh-cn": ["按钮名称", "仅图标", "图标和名称", "仅名称"],
   "zh-tw": ["按鈕名稱", "僅圖示", "圖示與名稱", "僅名稱"],
+  nb: ["Knappenavn", "Bare ikoner", "Ikoner og navn", "Bare navn"],
+  ro: ["Numele butoanelor", "Doar pictograme", "Pictograme și nume", "Doar nume"],
+  fi: ["Painikkeiden nimet", "Vain kuvakkeet", "Kuvakkeet ja nimet", "Vain nimet"],
+  he: ["שמות הכפתורים", "סמלים בלבד", "סמלים ושמות", "שמות בלבד"],
+  ko: ["버튼 이름", "아이콘만", "아이콘과 이름", "이름만"],
+  ms: ["Nama butang", "Ikon sahaja", "Ikon dan nama", "Nama sahaja"],
+  th: ["ชื่อปุ่ม", "เฉพาะไอคอน", "ไอคอนและชื่อ", "เฉพาะชื่อ"],
 };
 
 /** Vsak popravek: v `file` zamenja natanko eno pojavitev `find` z `replace`. `marker` pove, da je že uporabljen. */
@@ -225,8 +232,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/public/store.php",
     marker: "function cds_cover_path",
-    find: "function handle_list(string $root, string $folder): void\n{",
-    replace: "/* CDS: slika mape - skrita datoteka .cover.png v mapi. */\nfunction cds_cover_path(string $folder): string\n{\n    return $folder . DIRECTORY_SEPARATOR . '.cover.png';\n}\n\nfunction cds_cover_info(string $root, string $parent, string $entry): array\n{\n    $child = $parent . DIRECTORY_SEPARATOR . $entry;\n    $stat = regular_file_stat(cds_cover_path($child));\n    if ($stat === null) {\n        return [];\n    }\n    return ['coverUrl' => 'store.php?' . http_build_query(['path' => folder_key($root, $child), 'cover' => '1', 'v' => (string) $stat['mtime']])];\n}\n\nfunction cds_handle_cover_get(string $folder): void\n{\n    $path = cds_cover_path($folder);\n    if (regular_file_stat($path) === null) {\n        fail('Folder picture was not found', 404);\n    }\n    header('Content-Type: image/png');\n    header('Cache-Control: public, max-age=31536000, immutable');\n    header('Content-Length: ' . (string) filesize($path));\n    stream_file($path);\n    exit;\n}\n\nfunction cds_handle_cover_set(string $root, string $folder): void\n{\n    if (!same_origin()) {\n        fail('Shared projects only accept same-origin changes', 403);\n    }\n    if ($folder === $root) {\n        fail('A picture goes on a folder, not on the store itself', 400);\n    }\n    $bytes = (string) file_get_contents('php://input', false, null, 0, MAX_THUMBNAIL_BYTES + 1);\n    if (strlen($bytes) > MAX_THUMBNAIL_BYTES) {\n        fail('The folder picture exceeds the 5 MB size limit', 413);\n    }\n    if (!is_png($bytes)) {\n        fail('The folder picture must be a PNG image', 400);\n    }\n    $path = cds_cover_path($folder);\n    $pending = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';\n    if (@file_put_contents($pending, $bytes) === false || !@rename($pending, $path)) {\n        @unlink($pending);\n        fail('The folder picture could not be saved', 500);\n    }\n    send_json(['saved' => true, 'path' => folder_key($root, $folder)], 201);\n}\n\nfunction cds_handle_cover_remove(string $root, string $folder): void\n{\n    if (!same_origin()) {\n        fail('Shared projects only accept same-origin changes', 403);\n    }\n    $path = cds_cover_path($folder);\n    if (regular_file_stat($path) !== null && !@unlink($path)) {\n        fail('The folder picture could not be removed', 500);\n    }\n    send_json(['removed' => true, 'path' => folder_key($root, $folder)]);\n}\n\nfunction handle_list(string $root, string $folder): void\n{",
+    find: "function handle_list(string $root, string $folder, ?string $studentsRoot = null): void\n{",
+    replace: "/* CDS: slika mape - skrita datoteka .cover.png v mapi. */\nfunction cds_cover_path(string $folder): string\n{\n    return $folder . DIRECTORY_SEPARATOR . '.cover.png';\n}\n\nfunction cds_cover_info(string $root, string $parent, string $entry): array\n{\n    $child = $parent . DIRECTORY_SEPARATOR . $entry;\n    $stat = regular_file_stat(cds_cover_path($child));\n    if ($stat === null) {\n        return [];\n    }\n    return ['coverUrl' => 'store.php?' . http_build_query(['path' => folder_key($root, $child), 'cover' => '1', 'v' => (string) $stat['mtime']])];\n}\n\nfunction cds_handle_cover_get(string $folder): void\n{\n    $path = cds_cover_path($folder);\n    if (regular_file_stat($path) === null) {\n        fail('Folder picture was not found', 404);\n    }\n    header('Content-Type: image/png');\n    header('Cache-Control: public, max-age=31536000, immutable');\n    header('Content-Length: ' . (string) filesize($path));\n    stream_file($path);\n    exit;\n}\n\nfunction cds_handle_cover_set(string $root, string $folder): void\n{\n    if (!same_origin()) {\n        fail('Shared projects only accept same-origin changes', 403);\n    }\n    if ($folder === $root) {\n        fail('A picture goes on a folder, not on the store itself', 400);\n    }\n    $bytes = (string) file_get_contents('php://input', false, null, 0, MAX_THUMBNAIL_BYTES + 1);\n    if (strlen($bytes) > MAX_THUMBNAIL_BYTES) {\n        fail('The folder picture exceeds the 5 MB size limit', 413);\n    }\n    if (!is_png($bytes)) {\n        fail('The folder picture must be a PNG image', 400);\n    }\n    $path = cds_cover_path($folder);\n    $pending = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';\n    if (@file_put_contents($pending, $bytes) === false || !@rename($pending, $path)) {\n        @unlink($pending);\n        fail('The folder picture could not be saved', 500);\n    }\n    send_json(['saved' => true, 'path' => folder_key($root, $folder)], 201);\n}\n\nfunction cds_handle_cover_remove(string $root, string $folder): void\n{\n    if (!same_origin()) {\n        fail('Shared projects only accept same-origin changes', 403);\n    }\n    $path = cds_cover_path($folder);\n    if (regular_file_stat($path) !== null && !@unlink($path)) {\n        fail('The folder picture could not be removed', 500);\n    }\n    send_json(['removed' => true, 'path' => folder_key($root, $folder)]);\n}\n\nfunction handle_list(string $root, string $folder, ?string $studentsRoot = null): void\n{",
   },
   {
     name: "Slika mape: strežnik - seznam map vrne coverUrl",
@@ -273,8 +280,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/app/page.tsx",
     marker: "folder.coverUrl ?",
-    find: "                          {isShapesFolder(folder)\n                            ? <Shapes aria-hidden=\"true\" />\n                            : nameParts.emoji",
-    replace: "                          {folder.coverUrl\n                            ? <img className=\"server-folder-cover\" src={folder.coverUrl} alt=\"\" />\n                            : isShapesFolder(folder)\n                            ? <Shapes aria-hidden=\"true\" />\n                            : nameParts.emoji",
+    find: "                          {studentsFolder\n                            ? <GraduationCap aria-hidden=\"true\" />\n                            : isShapesFolder(folder)\n                            ? <Shapes aria-hidden=\"true\" />\n                            : nameParts.emoji",
+    replace: "                          {folder.coverUrl\n                            ? <img className=\"server-folder-cover\" src={folder.coverUrl} alt=\"\" />\n                            : studentsFolder\n                            ? <GraduationCap aria-hidden=\"true\" />\n                            : isShapesFolder(folder)\n                            ? <Shapes aria-hidden=\"true\" />\n                            : nameParts.emoji",
   },
   {
     name: "Slika mape: ukaza v meniju mape",
@@ -644,11 +651,32 @@ export const edits = [
     replace: "  // Namizna različica: čas na celo sekundo, enako kot store.php (PHP ne pozna delčkov sekunde); sicer sličice, ki jih zapiše eden, drugi ne najde.\n  return `${stat.size.toString(16)}-${(Math.floor(stat.mtimeMs / 1000) * 1000000).toString(16)}`;",
   },
   {
+    name: "Preizkus sličic (1): revizija na celo sekundo, zato preizkus počaka več kot sekundo",
+    file: "tests/unit/audit-gp4-01-settled-card-picture.test.ts",
+    marker: "setTimeout(resolve, 1100));\n    const saved",
+    find: "setTimeout(resolve, 20));\n    const saved",
+    replace: "setTimeout(resolve, 1100));\n    const saved",
+  },
+  {
+    name: "Preizkus sličic (2): revizija na celo sekundo, zato preizkus počaka več kot sekundo",
+    file: "tests/unit/audit-gp4-01-settled-card-picture.test.ts",
+    marker: "setTimeout(resolve, 1100));\n    const card",
+    find: "setTimeout(resolve, 20));\n    const card",
+    replace: "setTimeout(resolve, 1100));\n    const card",
+  },
+  {
+    name: "Preizkus sličic (3): revizija na celo sekundo, zato preizkus počaka več kot sekundo",
+    file: "tests/unit/audit-gp4-01-server-backup-picture.test.ts",
+    marker: "setTimeout(resolve, 1100)",
+    find: "setTimeout(resolve, 20)",
+    replace: "setTimeout(resolve, 1100)",
+  },
+  {
     name: "Izvozno okno: stanje za gumb Fusion (namizna različica)",
     file: "apps/web/src/components/workplane/TopActionPanel.tsx",
     marker: "setOpenInFusion",
-    find: "  const [exportFormat, setExportFormat] = useState<ExportFormat>(\"stl\");\n",
-    replace: "  const [exportFormat, setExportFormat] = useState<ExportFormat>(\"stl\");\n  const [openInFusion, setOpenInFusion] = useState(false);\n  const [isDesktopApp, setIsDesktopApp] = useState(false);\n  useEffect(() => setIsDesktopApp(!!(window as unknown as { layerlingDesktop?: unknown }).layerlingDesktop), []);\n",
+    find: "  const [exportFormat, setExportFormat] = useState<ExportFormat>(() => readExportFormat());\n",
+    replace: "  const [exportFormat, setExportFormat] = useState<ExportFormat>(() => readExportFormat());\n  const [openInFusion, setOpenInFusion] = useState(false);\n  const [isDesktopApp, setIsDesktopApp] = useState(false);\n  useEffect(() => setIsDesktopApp(!!(window as unknown as { layerlingDesktop?: unknown }).layerlingDesktop), []);\n",
   },
   {
     name: "Izvozno okno: izvoz STEP pove namizni različici, ali naj ga odpre v Fusionu",
@@ -661,8 +689,8 @@ export const edits = [
     name: "Izvozno okno: izbira formata ugasne Fusion",
     file: "apps/web/src/components/workplane/TopActionPanel.tsx",
     marker: "setOpenInFusion(false)",
-    find: "onClick={() => setExportFormat(format)}",
-    replace: "onClick={() => { setExportFormat(format); setOpenInFusion(false); }}",
+    find: "onClick={() => chooseExportFormat(format)}",
+    replace: "onClick={() => { chooseExportFormat(format); setOpenInFusion(false); }}",
   },
   {
     name: "Izvozno okno: gumb STEP ni izbran, ko je izbran Fusion",
@@ -710,8 +738,8 @@ export const edits = [
     name: "Izvozno okno: izbira formata ugasne tudi SolidCraft",
     file: "apps/web/src/components/workplane/TopActionPanel.tsx",
     marker: "setOpenInFusion(false); setOpenInSolidcraft(false)",
-    find: "onClick={() => { setExportFormat(format); setOpenInFusion(false); }}",
-    replace: "onClick={() => { setExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); }}",
+    find: "onClick={() => { chooseExportFormat(format); setOpenInFusion(false); }}",
+    replace: "onClick={() => { chooseExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); }}",
   },
   {
     name: "Izvozno okno: gumb STEP ni izbran, ko je izbran SolidCraft",
@@ -864,8 +892,8 @@ export const edits = [
     name: "Izvozno okno: izbira formata ugasne tudi BambuStudio",
     file: "apps/web/src/components/workplane/TopActionPanel.tsx",
     marker: "setOpenInSolidcraft(false); setOpenInBambu(false)",
-    find: "onClick={() => { setExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); }}",
-    replace: "onClick={() => { setExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false); }}",
+    find: "onClick={() => { chooseExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); }}",
+    replace: "onClick={() => { chooseExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false); }}",
   },
   {
     name: "Izvozno okno: gumb OBJ ni izbran, ko je izbran BambuStudio",
@@ -919,9 +947,9 @@ export const edits = [
   {
     name: "Izvozno okno: izbira formata ugasne tudi OrcaSlicer",
     file: "apps/web/src/components/workplane/TopActionPanel.tsx",
-    marker: "setExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false); setOpenInOrca(false);",
-    find: "setExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false);",
-    replace: "setExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false); setOpenInOrca(false);",
+    marker: "chooseExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false); setOpenInOrca(false);",
+    find: "chooseExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false);",
+    replace: "chooseExportFormat(format); setOpenInFusion(false); setOpenInSolidcraft(false); setOpenInBambu(false); setOpenInOrca(false);",
   },
   {
     name: "Izvozno okno: gumb OBJ ni izbran, ko je izbran OrcaSlicer",
