@@ -6800,5 +6800,103 @@
       "Navoj: kladivasta glava",
       "Vijak ima lahko zdaj kladivasto glavo: ravno prečko čez steblo, kot glava T-vijaka za profile 2020. Nastavite njeno dolžino, širino in višino."
     ]
+  ],
+  "1.208.0": [
+    [
+      "Shranite in znova naložite vse odprte zavihke",
+      "Ta različica spremeni, kako se načrti shranjujejo v brskalniku, da se veliki načrti shranijo hitreje. Zavihek, ki še teče na različici 1.205.0 ali starejši, spremembe ne prenese in morda ne bo mogel več shranjevati. Že shranjeni načrti niso prizadeti. Za varnost shranite delo, zaprite vse zavihke in okna ter program odprite znova. Zavihki od različice 1.206.0 naprej spremembo prenesejo."
+    ],
+    [
+      "Vrtišče telesa ostane vidno, tudi ko ni izbrano",
+      "Če ima telo svoje vrtišče, majhna bleda rdeča oznaka zdaj kaže, kje vrtišče leži, tudi ko telo ni izbrano. To je priročno za preverjanje tečajev ali osi čez več delov.\n\nBleda oznaka nikoli ne ujame klikov, ob izbiri telesa preide v polno oznako, ki jo je mogoče vleči, in se skrije skupaj z referenčnimi točkami."
+    ],
+    [
+      "Poudarek pripenjanja: poglejte, s čim se oblika poravna",
+      "Ko premikate ali spreminjate velikost oblike in se pripne na druge, lahko zdaj na vsaki poravnani črti stoji tanka prosojna ploskev, močnejša tam, kjer se poravna cela ploskev, stran s stranjo ali steno.\n\nVklopite jo z Poudari poravnane ploskve v meniju mreže pod Pripni na oblike ali v nastavitvah. Na začetku je izklopljena in potrebuje Pripni na oblike."
+    ],
+    [
+      "Vodilne črte ob robovih: pomožna geometrija, na katero se pripnejo oblike",
+      "Desni klik na telo in izberite Vodilna črta ob robu, da postavite črtkane pomožne črte vzporedno z enim ali več robovi zgornje ploskve, z odmikom v mm (pozitivno = navznoter, negativno = navzven, 0 = na robu). Vsaka črta sega čez aktivno ploščo, se nikoli ne tiska in se prikaže ali skrije skupaj z referenčnimi točkami.\n\nPovlečene in povečane oblike se z robovi in sredino pripnejo na vodilne črte, in kjer se dve vodilni črti križata, je to križišče tudi točka pripenjanja. Kliknite oranžen ročaj črte, da jo pregledate ali izbrišete, ali v kontekstnem meniju odstranite vse vodilne črte."
+    ],
+    [
+      "Predogled in predstavitev: zaslon za vaš model",
+      "Ctrl+Alt+P vklopi predogled: vrstice in plošče izginejo, ostanejo delovna ploskev z mrežo in kocka pogleda.\n\nCtrl+Alt+F vklopi predstavitev: ostane samo model, čez cel zaslon, za prikaz načrta ali čist posnetek zaslona.\n\nIsta tipka, Esc ali gumb zgoraj desno vrne vse, kot je bilo. Oboje je tudi v iskanju ukazov.\n\nV predstavitvi T ali gumb Vrtljivi krožnik počasi vrti pogled okoli modela."
+    ],
+    [
+      "Rešetkasta ploščad, vhodno stopnišče in lestev z obročem: natančna telesa",
+      "Datoteke STEP so te tri oblike brez besed izpustile. Zdaj gredo noter, kot deli in kot luknje, s prostornino in velikostjo, ki ju kaže urejevalnik, zaobljenja in posnetja pa delujejo neposredno nanje. Obroči zaščitnega koša lestve so prave polelipse, rešetka s stebrički na vsaka 2 mm vzdolž dolge ograje pa postane natančna približno 4-krat hitreje (3 do 4 s namesto 14 s)."
+    ],
+    [
+      "Tečaj: povečava na vseh straneh, čep in krilci rasteta z njim",
+      "Tečaj, dvakrat povečan z Ohrani razmerja, je obdržal 3 mm čep in staro debelino krilc, zato je čep tanko in ohlapno sedel v ležajih. Zdaj čep, debelina krilc, velikost stožca, zaobljenost vogalov in širina členka rastejo z njim, ne glede na to, ali vtipkate mere, vlečete ročaj s Shift, uporabite Povečaj za odstotek ali vprašate AI. Zračnost ostane, kot ste jo nastavili, saj spada vašemu tiskalniku."
+    ],
+    [
+      "Votlenje ne zamrzne več urejevalnika",
+      "Jermenica, vzorčne ploščice, okvir za sliko, arhitekturni deli, rešetkasta ploščad, lestev z obročem in stari ikozaeder so ob votlenju lahko za deset sekund ali več zamrznili urejevalnik ali podrli geometrijsko jedro. Zdaj se vsak izdolbe ali takoj sporoči, da ne gre. Tudi hitreje:\n– polna jermenica se izdolbe v tretjini sekunde\n– ukrivljen stožec se izdolbe približno 7-krat hitreje (1 s namesto 7 s)"
+    ],
+    [
+      "Okvir za sliko, polpeti, kavelj SKÅDIS in deli modelnih hišic: natančna telesa",
+      "Zaobljenja in posnetja na okvirju za sliko so prvič pripravljena približno 7-krat hitreje (0,4 s namesto 3 s), na polpetih približno 5-krat hitreje (1,5 s namesto 7 s). Datoteke STEP so te štiri oblike brez besed izpustile; zdaj gredo noter s prostornino in velikostjo, ki ju kaže urejevalnik, luknje, votlenje in orodja za robove pa delujejo neposredno nanje. Zaobljenja in posnetja, ki ste jih nanje položili prej, ostanejo na svojih robovih. Okvirji z vzorčastim zunanjim robom, dodatki SKÅDIS in zelo veliki vzorci ostanejo, kot so bili."
+    ],
+    [
+      "Gradniki: spenjajoča kocka običajnega sistema z zatiči",
+      "Nov razdelek knjižnice Gradniki z eno parametrično kocko. Izberite ploščo, kocko, ploščico, preskočno ploščo, osnovno ploščo, vogalno ploščo, poševnino, obrnjeno poševnino, greben, okroglo kocko, stožec, lok ali kocko z luknjami za zatiče in jo določite v zatičih in ploščah. Tri merila: običajno, veliko (za majhne roke) in mini. Nastavitev Prileganje od -0,3 do 0,5 mm uglasi spenjanje vašemu tiskalniku, zato najprej natisnite majhno preizkusno kocko. Vsaka kocka je natančno telo CAD: izvoz STEP, luknje in orodja za robove delujejo nanjo.\n\nPoleg tega: stopniščni del, žleb, okenski in vratni okvirji, ograja, tečajne plošče in vrteči se deli: križne osi, zatiči, zobniki, ki se ujamejo na mreži zatičev, kolesa, nosilci in ročica."
+    ],
+    [
+      "Okvir za sliko: Razdeli za tiskalnik iz svoje plošče",
+      "Velik okvir za sliko se ne išče več na napačnem mestu: njegova plošča zdaj pove, ali okvir v celoti stane na ploščo vašega tiskalnika ali na koliko kosov je razrezan, gumb Razdeli za tiskalnik pa odpre Razdeli že nastavljen na Prilagodi tiskalniku."
+    ],
+    [
+      "Deli modelnih hišic: modelno merilo in Ohrani razmerja",
+      "Gradbeni deli dobijo modelno merilo: O (1:45), H0 (1:87), TT (1:120), N (1:160) ali lastno, vtipkano kot število za 1: (10 do 500). Širina, višina in reliefi sledijo merilu. Debelina stene, reža za lepilo in širina prečk ostanejo, kot so, saj spadajo k tisku. Merilo se zapomni, tako da naslednji del začne v istem merilu. Ohrani razmerja zdaj deluje tudi za Širino dela in Višino dela."
+    ],
+    [
+      "Zobje pri Razdeli: ravni konci, brez tankih zob ob robu",
+      "Kjer se okrogel del razdeli skozi os, se zobje zdaj sami ustavijo pred robom, tam, kjer sta polovici prenizki za zob, tako da tam ne ostane tanek zob.\n\nNov drsnik Ravni konci pod Zobje pusti brezzobi odsek na vsakem koncu vrste (0 pomeni samo ob robu)."
+    ],
+    [
+      "Nordijska škatla in skodelica: kavelj v vsaki vrsti",
+      "Velika, a lahka Nordijska škatla, obešena samo na zgornjo vrsto kavljev, se lahko odmakne od stene, ker se navadni klini spodaj lahko dvignejo iz plošče. Nova nastavitev Kavlji v vsaki vrsti da vsaki vrsti zadaj kavelj z ustnico za ploščo.\n\nNa začetku je izklopljena, tako da obstoječe škatle in skodelice ostanejo, kot so bile, in deluje za škatlo in skodelico."
+    ],
+    [
+      "Wall-System: reže odprte spodaj in osemkotne, če jih potrebujete",
+      "Del z režo Zadaj se na klince stenske mreže namesti od zgoraj in visi na ustavljalnikih rež. Reže so bile prej odprte zgoraj, zato je tak del spet zdrsnil dol. Zdaj so odprte spodaj, z ustavljalnikom 12,5 mm pod zgornjim robom.\n\nZa stene, katerih klinci so osemkotni, nova nastavitev naredi tudi reže osemkotne."
+    ],
+    [
+      "Površinska tekstura: vzorci v skupinah",
+      "Seznam vzorcev je zdaj v šestih skupinah pod naslovi: prijem, geometrijski, tkanina in vrv, narava in materiali, zgradbe, vaši. Iskanje obdrži naslove skupin, v katerih kaj najde, puščične tipke pa se nadaljujejo prek naslova."
+    ],
+    [
+      "Gridfinity: opomba za celo enoto v oblazinjenju predala",
+      "Osnovna plošča, prilagojena predalu, vzame največ 6 enot ali 12 z Veliko ploščo, preostanek predala, do 41 mm na stran, postane oblazinjenje. Ko gre cela enota tako v oblazinjenje, na primer pri predalu globine 13 enot, opomba pod Širina predala ali Globina predala zdaj to pove, z oblazinjenjem na vsaki strani in manjšim predalom, ki ga vtipkate za drugo ploščo. Kjer bi plošča to enoto lahko sprejela, jo Zapolni predal pod opombo da plošči."
+    ],
+    [
+      "Pogled sledi aktivni tiskalni plošči",
+      "Odstranitev plošče, ki ste jo gledali, je prej pustila pogled tam, kjer je plošča stala. Zdaj se obrne na ploščo, ki je potem aktivna, tudi ko Razveljavi ali Uveljavi odvzame ploščo. Dvoklik na drugo ploščo ali Središči pogled tukaj v desnem meniju zdaj tudi naredi to ploščo aktivno, tako da nove oblike pristanejo tam, kamor gledate."
+    ],
+    [
+      "Preverjanje tiska približno 2-krat hitrejše pri zelo velikih načrtih",
+      "Pri mnogih ločenih telesih je preverjanje tiska trajalo veliko dlje, kot je bilo treba: s 1000 telesi zdaj traja 6,2 s namesto 11,3 s, z enakim rezultatom. Razvrščanje seznama predmetov po imenu je tudi približno dvakrat hitrejše."
+    ],
+    [
+      "Kalupi za litje s tekočo glino: čisti kosi na več posodah",
+      "Kalupi so bili preverjeni na 22 posodah, popravljene so štiri stvari:\n– pri razširjajoči se ali vbočeni posodi z rezervo stranski kosi in okvir nimajo več odprtih robov\n– na glavo obrnjen obroč dna, razdeljen na dva dela, natisne obe prirobnici z nosilcema namesto ene v zraku\n– pri majhni posodi s tankim mavcem napis na kosu ne reže več skozi steno v votlino\n– šiv dna, nastavljen više od posode, ostane tik pod vrhom, namesto da kalupa sploh ni"
+    ],
+    [
+      "Pisave: varnejše, črke z luknjami narisane pravilno",
+      "Poškodovana ali zlonamerna datoteka vaše pisave ne more več zamrzniti zavihka. Trinajst črk zdaj pravilno nariše svoje luknje, med njimi Φ, å in več japonskih znakov. Barvna pisava z zelo veliko barvnimi zapisi, kot je Segoe UI Emoji, se spet prebere, pisava s praznim vnosom imena pa vzame ime iz naslednjega vnosa namesto iz imena datoteke."
+    ],
+    [
+      "Imena oblik v vašem jeziku povsod",
+      "Imena, ki jih urejevalnik da obliki sam, kot so Škatla, Skupina ali Valj, se zdaj povsod berejo v jeziku vmesnika, kot jih kaže seznam predmetov: v zgodovini in njenih sporočilih razveljavitve in uveljavitve, v sporočilih stanja in v naslovih plošč orodij. Imena, ki ste jih vtipkali, ostanejo, kot so. Strehe, podložke in gradbeni deli s počiščenim imenom v seznamu predmetov kažejo isto ime kot v pregledovalniku, tako da iskanje Streha jih najde, deli, ponujeni za oblikovan žep pri Izdolbi telo, pa menjajo jezik z vmesnikom."
+    ],
+    [
+      "Preprosti način, dotik in Barvanje: zaprte majhne vrzeli",
+      "– preklop v preprosti način ali na zavihek skice zapre orodja, ki tam niso več prikazana, tako da njihove plošče ne ostanejo odprte brez poti ven\n– Esc v odprtem seznamu pisav zapre seznam namesto da odznači besedilo\n– dolg pritisk na ploščico oblike na zaslonu na dotik odpre meni priljubljenih, ne da bi hkrati dodal obliko\n– pri izbrani skupini je zatemnjen gumb Barvanje zdaj pove, da je mogoče pobarvati samo posamezno telo in da je treba skupino razdružiti, če želite pobarvati njene dele"
+    ],
+    [
+      "Razdeljevanje, jermenice, ukrivljeno besedilo in SVG popravljeni",
+      "– razdelitev z lastovičjimi repi na poševnem rezu (30° ali 45°) ne pusti več papirnato tanke plasti in odprtih robov, kjer se peresa srečajo z rezom, na kar so se rezalniki lahko pritoževali\n– jermenica za vrv z okroglim utorom, povečana na dvojno velikost, ne pride več 20 % preširoka, jermenica v raztegnjeni skupini pa ob odprtju skupine ohrani velikost\n– besedilo vzdolž krivulje s točkami zelo daleč ven je mogoče shraniti in znova odpreti\n– obris SVG, narisan kot sklenjena poteza, spet obdrži notranje luknje, tako da obroč ne pride več noter kot poln disk"
+    ]
   ]
 }
