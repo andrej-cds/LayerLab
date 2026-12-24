@@ -44,6 +44,7 @@ const TOOL_LABEL_TEXTS = {
   ko: ["버튼 이름", "아이콘만", "아이콘과 이름", "이름만"],
   ms: ["Nama butang", "Ikon sahaja", "Ikon dan nama", "Nama sahaja"],
   th: ["ชื่อปุ่ม", "เฉพาะไอคอน", "ไอคอนและชื่อ", "เฉพาะชื่อ"],
+  uk: ["Назви кнопок", "Лише значки", "Значки та назви", "Лише назви"],
 };
 
 /** Vsak popravek: v `file` zamenja natanko eno pojavitev `find` z `replace`. `marker` pove, da je že uporabljen. */
@@ -135,9 +136,9 @@ export const edits = [
     name: "Obvestila avtorja: namizni program ne kliče zunanjih naslovov",
     file: "apps/web/src/lib/useAnnouncements.ts",
     marker: "layerlingDesktop",
-    find: '    if (process.env.NODE_ENV === "development") return;',
+    find: '    if (process.env.NODE_ENV !== "development") {\n      void fetchAnnouncements().then(',
     replace:
-      '    // Namizna različica ne kliče zunanjih naslovov: obvestila avtorja bere samo iz vgrajenega seznama.\n    if (process.env.NODE_ENV === "development" || (window as unknown as { layerlingDesktop?: unknown }).layerlingDesktop) return;',
+      '    // Namizna različica ne kliče zunanjih naslovov: obvestila avtorja bere samo iz vgrajenega seznama.\n    if (process.env.NODE_ENV !== "development" && !(window as unknown as { layerlingDesktop?: unknown }).layerlingDesktop) {\n      void fetchAnnouncements().then(',
   },
   {
     name: "Namig za namestitev PWA: v namizni različici ni smiseln",
@@ -240,8 +241,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/public/store.php",
     marker: "cds_cover_info($root, $folder, $entry)",
-    find: "$folders[] = ['name' => $entry] + folder_contents_count($full);",
-    replace: "$folders[] = ['name' => $entry] + folder_contents_count($full) + cds_cover_info($root, $folder, $entry);",
+    find: "$folders[] = ['name' => $entry] + @folder_contents_count($full);",
+    replace: "$folders[] = ['name' => $entry] + @folder_contents_count($full) + cds_cover_info($root, $folder, $entry);",
   },
   {
     name: "Slika mape: strežnik - GET",
@@ -305,7 +306,7 @@ export const edits = [
     "file": "apps/web/src/app/api/shared-projects/route.ts",
     "marker": "function cdsCoverPath",
     "find": "export async function GET(request: Request) {",
-    "replace": "/* CDS: slika mape - skrita datoteka .cover.png v mapi (enako kot store.php). */\nfunction cdsCoverPath(folder: string) {\n  return path.join(folder, \".cover.png\");\n}\n\nasync function cdsCoverInfo(root: string, parent: string, entry: string): Promise<{ coverUrl?: string }> {\n  const child = path.join(parent, entry);\n  const stat = await regularFileStat(cdsCoverPath(child));\n  if (!stat) return {};\n  const query = new URLSearchParams({ path: folderKey(root, child), cover: \"1\", v: String(Math.floor(stat.mtimeMs / 1000)) });\n  return { coverUrl: `/api/shared-projects?${query.toString()}` };\n}\n\nasync function cdsCoverGet(folder: string) {\n  const imagePath = cdsCoverPath(folder);\n  const imageStat = await regularFileStat(imagePath);\n  if (!imageStat) return NextResponse.json({ error: \"Folder picture was not found\" }, { status: 404 });\n  const imageStream = Readable.toWeb(createReadStream(imagePath));\n  return new Response(imageStream as BodyInit, {\n    headers: {\n      \"Cache-Control\": \"public, max-age=31536000, immutable\",\n      \"Content-Length\": String(imageStat.size),\n      \"Content-Type\": \"image/png\",\n    },\n  });\n}\n\nasync function cdsCoverSet(root: string, folder: string, request: Request) {\n  if (folder === root) return NextResponse.json({ error: \"A picture goes on a folder, not on the store itself\" }, { status: 400 });\n  const bytes = new Uint8Array(await request.arrayBuffer());\n  if (bytes.byteLength > MAX_THUMBNAIL_BYTES) return NextResponse.json({ error: \"The folder picture exceeds the 5 MB size limit\" }, { status: 413 });\n  if (!isPng(bytes)) return NextResponse.json({ error: \"The folder picture must be a PNG image\" }, { status: 400 });\n  const target = cdsCoverPath(folder);\n  const pending = `${target}.${randomUUID()}.tmp`;\n  try {\n    await fs.writeFile(pending, bytes);\n    await fs.rename(pending, target);\n  } catch (error) {\n    await fs.rm(pending, { force: true }).catch(() => undefined);\n    throw error;\n  }\n  return NextResponse.json({ saved: true, path: folderKey(root, folder) }, { status: 201 });\n}\n\nasync function cdsCoverRemove(root: string, folder: string) {\n  await fs.rm(cdsCoverPath(folder), { force: true });\n  return NextResponse.json({ removed: true, path: folderKey(root, folder) });\n}\n\nexport async function GET(request: Request) {"
+    "replace": "/* CDS: slika mape - skrita datoteka .cover.png v mapi (enako kot store.php). */\nfunction cdsCoverPath(folder: string) {\n  return path.join(folder, \".cover.png\");\n}\n\nasync function cdsCoverInfo(root: string, parent: string, entry: string): Promise<{ coverUrl?: string }> {\n  const child = path.join(parent, entry);\n  const stat = await regularFileStat(cdsCoverPath(child));\n  if (!stat) return {};\n  const query = new URLSearchParams({ path: folderKey(root, child), cover: \"1\", v: String(Math.floor(stat.mtimeMs / 1000)) });\n  return { coverUrl: `/api/shared-projects?${query.toString()}` };\n}\n\nasync function cdsCoverGet(folder: string) {\n  const imagePath = cdsCoverPath(folder);\n  const imageStat = await regularFileStat(imagePath);\n  if (!imageStat) return NextResponse.json({ error: \"Folder picture was not found\" }, { status: 404 });\n  const imageStream = Readable.toWeb((await import(\"fs\")).createReadStream(imagePath));\n  return new Response(imageStream as BodyInit, {\n    headers: {\n      \"Cache-Control\": \"public, max-age=31536000, immutable\",\n      \"Content-Length\": String(imageStat.size),\n      \"Content-Type\": \"image/png\",\n    },\n  });\n}\n\nasync function cdsCoverSet(root: string, folder: string, request: Request) {\n  if (folder === root) return NextResponse.json({ error: \"A picture goes on a folder, not on the store itself\" }, { status: 400 });\n  const bytes = new Uint8Array(await request.arrayBuffer());\n  if (bytes.byteLength > MAX_THUMBNAIL_BYTES) return NextResponse.json({ error: \"The folder picture exceeds the 5 MB size limit\" }, { status: 413 });\n  if (!isPng(bytes)) return NextResponse.json({ error: \"The folder picture must be a PNG image\" }, { status: 400 });\n  const target = cdsCoverPath(folder);\n  const pending = `${target}.${randomUUID()}.tmp`;\n  try {\n    await fs.writeFile(pending, bytes);\n    await fs.rename(pending, target);\n  } catch (error) {\n    await fs.rm(pending, { force: true }).catch(() => undefined);\n    throw error;\n  }\n  return NextResponse.json({ saved: true, path: folderKey(root, folder) }, { status: 201 });\n}\n\nasync function cdsCoverRemove(root: string, folder: string) {\n  await fs.rm(cdsCoverPath(folder), { force: true });\n  return NextResponse.json({ removed: true, path: folderKey(root, folder) });\n}\n\nexport async function GET(request: Request) {"
   },
   {
     "name": "Slika mape: Node pot - seznam map vrne coverUrl",
@@ -492,14 +493,6 @@ export const edits = [
     replace: "(typeof source.font === \"string\" && source.font.length > 0 && source.font.length <= 80)",
   },
   {
-    name: "STEP izvoz besedila: pisave živijo na strani, zato izvoz s tekstom teče na strani (ne v workerju)",
-    stage: "jezik",
-    file: "apps/web/src/lib/geometryWorker.ts",
-    marker: "CDS: STEP with text on the page",
-    find: "export async function exportShapesToStepOffThread(shapes: readonly WorkplaneShape[]): Promise<StepExportResult> {\n",
-    replace: "export async function exportShapesToStepOffThread(shapes: readonly WorkplaneShape[]): Promise<StepExportResult> {\n  // CDS: STEP with text on the page - the fonts are loaded on the page only, not in the worker.\n  if (containsText(shapes)) return (await import(\"@/lib/stepExport\")).exportShapesToStep([...shapes]);\n",
-  },
-  {
     name: "Slovenščina: jezikovni namig za napake",
     stage: "jezik",
     file: "apps/web/src/lib/userErrors.ts",
@@ -615,9 +608,9 @@ export const edits = [
     name: "Prerez: sredina ravnine po izbiri (uvoz)",
     stage: "jezik",
     file: "apps/web/src/components/WorkplaneViewport.tsx",
-    marker: "getSectionBounds as getSectionBoundsAll",
-    find: "DEFAULT_SECTION_SETTINGS, getSectionBounds, SECTION_AXES_SHOWN,",
-    replace: "DEFAULT_SECTION_SETTINGS, getSectionBounds as getSectionBoundsAll, SECTION_AXES_SHOWN,",
+    marker: "sectionBoundsFor as sectionBoundsForAll",
+    find: "DEFAULT_SECTION_SETTINGS, sectionBoundsFor, sectionDesignMiddle,",
+    replace: "DEFAULT_SECTION_SETTINGS, sectionBoundsFor as sectionBoundsForAll, sectionDesignMiddle,",
   },
   {
     name: "Prerez: sredina ravnine po izbiri (funkcija)",
@@ -625,7 +618,7 @@ export const edits = [
     file: "apps/web/src/components/WorkplaneViewport.tsx",
     marker: "sectionSelectionIds",
     find: "/** The parts of a measurement that lie in the cutting plane, named like the position fields. */",
-    replace: "// section-izbira: doseg drsnika ostane cel načrt, sredina pa je sredina izbranih objektov (če je kaj izbrano), da ravnina prereže tistega, ki ga izbereš.\nlet sectionSelectionIds: readonly string[] = [];\nfunction getSectionBounds(shapes: WorkplaneShape[], axis: SectionPlaneAxis, workspaceWidth?: number, workspaceDepth?: number, frame?: SectionFrame | null) {\n  const all = getSectionBoundsAll(shapes, axis, workspaceWidth, workspaceDepth, frame ?? null);\n  if (sectionSelectionIds.length === 0) return all;\n  const picked = shapes.filter((shape) => sectionSelectionIds.includes(shape.id) && !shape.hidden);\n  if (picked.length === 0) return all;\n  return { ...all, center: getSectionBoundsAll(picked, axis, workspaceWidth, workspaceDepth, frame ?? null).center };\n}\n\n/** The parts of a measurement that lie in the cutting plane, named like the position fields. */",
+    replace: "// section-izbira: doseg drsnika ostane cel načrt, sredina pa je sredina izbranih objektov (če je kaj izbrano), da ravnina prereže tistega, ki ga izbereš.\nlet sectionSelectionIds: readonly string[] = [];\nfunction sectionBoundsFor(shapes: WorkplaneShape[], settings: Parameters<typeof sectionBoundsForAll>[1], workspaceWidth?: number, workspaceDepth?: number) {\n  const all = sectionBoundsForAll(shapes, settings, workspaceWidth, workspaceDepth);\n  if (sectionSelectionIds.length === 0) return all;\n  const picked = shapes.filter((shape) => sectionSelectionIds.includes(shape.id) && !shape.hidden);\n  if (picked.length === 0) return all;\n  return { ...all, center: sectionBoundsForAll(picked, settings, workspaceWidth, workspaceDepth).center };\n}\n\n/** The parts of a measurement that lie in the cutting plane, named like the position fields. */",
   },
   {
     name: "Prerez: izbira v zadnji izbiri za sredino",
@@ -641,7 +634,7 @@ export const edits = [
     file: "apps/web/src/components/WorkplaneViewport.tsx",
     marker: "sectionSelectionKey",
     find: "  const handleToggleShowSectionPlane = useCallback((showPlane: boolean) => {",
-    replace: "  // section-izbira: ko ob vklopljenem prerezu izbereš drug objekt, ravnina skoči na njegovo sredino.\n  const sectionSelectionKey = selectedIds.join(\"|\");\n  useEffect(() => {\n    if (!sectionSettingsRef.current.enabled || selectedIdsRef.current.length === 0) return;\n    const bounds = getSectionBounds(shapesRef.current, sectionSettingsRef.current.axis, workspaceRef.current.width, workspaceRef.current.depth);\n    setSectionSettings((prev) => (prev.enabled ? { ...prev, offset: bounds.center } : prev));\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [sectionSelectionKey]);\n\n  const handleToggleShowSectionPlane = useCallback((showPlane: boolean) => {",
+    replace: "  // section-izbira: ko ob vklopljenem prerezu izbereš drug objekt, ravnina skoči na njegovo sredino.\n  const sectionSelectionKey = selectedIds.join(\"|\");\n  useEffect(() => {\n    if (!sectionSettingsRef.current.enabled || sectionSettingsRef.current.orientation === \"view\" || selectedIdsRef.current.length === 0) return;\n    const bounds = sectionBoundsFor(shapesRef.current, sectionSettingsRef.current, workspaceRef.current.width, workspaceRef.current.depth);\n    setSectionSettings((prev) => (prev.enabled ? { ...prev, offset: bounds.center } : prev));\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [sectionSelectionKey]);\n\n  const handleToggleShowSectionPlane = useCallback((showPlane: boolean) => {",
   },
   {
     name: "Strežnik: revizija na celo sekundo (sličice skupne mape in store.php)",
@@ -1028,6 +1021,22 @@ export const edits = [
     find: "                  BambuStudio\n                </button>\n",
     replace: "                  BambuStudio\n                </button>\n                <button\n                  type=\"button\"\n                  role=\"radio\"\n                  className=\"export-program-button\"\n                  aria-checked={openInOrca && exportFormat === \"obj\"}\n                  title=\"OBJ\"\n                  onClick={() => { setExportFormat(\"obj\"); setOpenInOrca(true); setOpenInBambu(false); setOpenInFusion(false); setOpenInSolidcraft(false); }}\n                >\n                  OrcaSlicer\n                </button>\n",
   },
+  ...[
+    ["tests/unit/serverFolderTurns.fixtures.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/audit-gp33-16-server-save-while-read.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/sharedProjectsMoveFolder.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/audit-gp33-16-server-listing.test.ts", "${size.toString(16)}-${Math.round(mtimeMs * 1000).toString(16)}", "mtimeMs"],
+    ["tests/unit/audit-gp33-16-server-listing.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/audit-gp33-16-server-files.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/audit-gp34-63-long-names-temporary.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/audit-gp9-05-r2-blindspots.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+  ].map(([file, find, time]) => ({
+    name: `Preizkus revizije na celo sekundo: ${file}${find.includes("${stat.size") ? "" : " (brez stat)"}`,
+    file,
+    marker: `(Math.floor(${time} / 1000) * 1000000).toString(16)}`,
+    find,
+    replace: find.replace(`Math.round(${time} * 1000).toString(16)`, `(Math.floor(${time} / 1000) * 1000000).toString(16)`),
+  })),
 ];
 
 /** Datoteke, ki jih popravki dodajo. */
