@@ -62,6 +62,10 @@ jobs:
         run: npm install --no-save electron@43.7.9
       - run: npm test
       - name: Zgradi spletni del (popravki, gradnja; testi izvirnika tečejo v Linux opravilu)
+        env:
+          # Preverjanje tipov v Next.js gradnji na macOS zmanjka pomnilnika (privzeto okoli 2 GB); tipe preveri postopek posodobitve.
+          LAYERLING_TYPES_CHECKED: "1"
+          NODE_OPTIONS: --max-old-space-size=4096
         run: node scripts/build-web.mjs --fresh
       - name: Različica iz oznake
         if: startsWith(github.ref, 'refs/tags/v')
