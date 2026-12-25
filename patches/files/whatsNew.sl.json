@@ -7304,5 +7304,75 @@
       "Majhne stvari popravljene",
       "– Mansardno okno na strehi pri združevanju ne izgubi več vogala.\n– Plošča novega prostega vložka v izdolbeni škatli je vedno debela 0,8 mm; pogosto je bila samo 0,4 mm.\n– V večbarvni skupini del, ki stoji na tleh, ne obarva več tal okoli sebe.\n– Gumbi za zrcaljenje v skici spet kažejo prave predznake.\n– Datoteke OBJ z znakom # v imenih materialov obdržijo dele in barve ločene.\n– Združevanje obarvanih delov uvožene datoteke STEP, na primer tiskanega vezja, ohrani njihove barve.\n– Narezek, nastavljen, da se dvigne iz telesa, zdaj dvigne svoje rombe; prej je bil obrnjen narobe.\n– Šrafiranje ploskev v isti ravnini ostane fino, ko je izbrano vse.\n– Pri zasukanem telesu ročaj velikosti zdaj označi polje, katerega vrednost spreminja.\n– Prosojna telesa ostanejo prosojna, ko jih združite ali vanje izrežete luknjo.\n– Okna in vrstice ostanejo v dosegu, ko se pogled zniža, vrstica pogleda, razprta na spodnjem robu, pa pokaže vse svoje gumbe.\n– Merilni trak piše decimalno vejico tam, kjer jo ima vaš jezik.\n– Sprememba vaze, ki se še izračunava, se ohrani, Razveljavi pa vzame nazaj samo to spremembo."
     ]
+  ],
+  "1.214.0": [
+    [
+      "Streha hiše v šestih vrstah",
+      "Nova oblika Streha hiše naredi dokončano streho za maketo hiše: dvokapnico, štirikapnico, polovično štirikapnico, streho z lomom (gambrel), mansardno ali enokapnico. Vtipkate dolžino in širino hiše ter napuščni previs, naklon pa določi višino.\n\nČe namesto tega povlečete ročaj, plošča pokaže naklon, ki ga streha zdaj ima. Spodaj leži ravno, zato se tiska brez podpor."
+    ],
+    [
+      "Lastne oblike na gradnikih",
+      "Trije novi tipi gradnikov poskrbijo, da se vaša oblika prilega gradnikom. Luknje za zatiče in Votlina spodaj so izrezane v njeno ravno spodnjo stran, tako da sedi na zatičih spodaj. Zatiči gredo samo na ravno vrhnjo stran, tako da se gradniki tam zaskočijo.\n\nSlika kaže isto okroglo podlago dvakrat: z zatiči zgoraj in obrnjeno z votlino ter njenimi cevmi."
+    ],
+    [
+      "Okvir za slike, ki se zapre kot knjiga",
+      "Tečaj med dvema slikama je zdaj tik nad ploskvijo, tako da se okvirja zložita, dokler ne ležita ploskev na ploskvi. Zapre se ravno pod Slike to izklopi. Okvirji, ki ste jih shranili prej, obdržijo svoj tečaj, dokler tega ne vklopite.\n\nZaskočna ključavnica nordijskega kavlja, škatle in skodelice je tudi močnejša: jeziček je skoraj štirikrat trši, s posnetjem za nohet."
+    ],
+    [
+      "Nova streha za maketo hiš: S-strešniki",
+      "Površinska tekstura Streha ima sedmo kritino, S-strešnike: širok žleb in ozek valj, ki leži čez naslednji strešnik. Valji vseh vrst tečejo v eni črti po strehi, slemenski greben pa je raven.\n\nRobovi so čisti tudi pri grobi in srednji podrobnosti, datoteka pa je manjša kot pri bobrovcu."
+    ],
+    [
+      "Čisti robovi in gladke luknje za dvignjene teksture",
+      "Dvignjena površinska tekstura se zdaj konča pod enakomernim nagibom na vsakem robu in okoli vsake luknje, pri skoraj vseh vzorcih. Prej se jih je veliko tam končalo z razcefranimi konicami. »Pojemaj čez« še vedno določa širino nagiba.\n\nNotranjost luknje ostane gladka, tako da se vijak ali zatič prilega. Z izbranimi ploskvami ali vklopljenimi »Notranjimi stenami« luknja dobi vzorec kot prej.\n\nOpeke iz telesa zdaj izstopajo, stiki med njimi pa ležijo nizko.\n\nShranjeni načrti obdržijo svojo teksturo. Nov videz dobijo, ko jo spremenite."
+    ],
+    [
+      "Vaš model, ki se vrti, kot video ali GIF",
+      "Predstavitev ima nov gumb ob vrtljivem krožniku: Shrani naredi datoteko ene cele vrtitve okoli vašega modela, ki jo pošljete stranki ali pokažete na forumu.\n\nIzberite video dolžine 12 sekund ali animiran GIF, ki se sam predvaja v mnogih e-poštah in forumih. Začne s kotom in povečavo, ki ju vidite, in ne kaže ničesar razen modela. Vse nastane v vašem brskalniku, nič se ne nalaga na splet."
+    ],
+    [
+      "Barvne datoteke 3MF in OBJ pridejo kot eno telo",
+      "Zaprto telo v več barvah je zdaj po uvozu eno telo: njegova glavna barva je njegova lastna, druge so barva, ki jo spreminjate kot svojo. Prej je vsaka barva prišla kot telo zase, odprto tam, kjer so se barve stikale.\n\nDeli enega predmeta iz Bambu Studia ali OrcaSlicerja obdržijo svoja imena. In pobarvano telo, ki ga izvozite kot OBJ, pride nazaj z vsemi barvami.\n\nBarve ostanejo tudi pri nadaljnjem delu: zaobljenje, posnetje ali votlenje telesa ne razširi ali izbriše več majhne pike. Slika kaže zaobljen valj, prej levo in zdaj desno."
+    ],
+    [
+      "Okrogle robove uvoženih teles lahko zaobljate",
+      "Robove valja, cevi, izbokline ali luknje iz datoteke STL ali 3MF je zdaj mogoče zanesljivo zaobliti in posneti. Prej jih je orodje za robove pogosto zavrnilo pri vsaki velikosti, odvisno samo od tega, kako fino je datoteka razdelila okroglo stran. Stožce in poglobitve iz datoteke STEP zdaj prav tako sprejmejo posnetje. Votlenje zaobljenega valja ali stožca iz take datoteke traja približno sekundo; prej je lahko urejevalnik zadržalo za 14 do 95 sekund.\n\nSlika kaže uvoženo ploščo, katere izboklina in luknja sta bili zaobljeni v programu."
+    ],
+    [
+      "Več odprtih zavihkov: noben načrt ne izgine več s seznama",
+      "Pri programu, odprtem v več zavihkih, je zaposlen zavihek lahko zapisal seznam načrtov brez tistega, ki ste ga pravkar naredili ali odprli v drugem zavihku. Ta zavihek se je nato vrnil na začetno stran. Zdaj vsak zavihek obdrži načrte in mape drugih, in novo ime ostane.\n\nNačrti, ki so se tako izgubili, se po posodobitvi enkrat sami vrnejo, če so njihove oblike še v brskalniku. Z njimi se lahko pojavi tudi stara kopija, ki je ne potrebujete več; lahko jo izbrišete."
+    ],
+    [
+      "Barvne skupine obdržijo barve",
+      "Skupina z izrezano luknjo lahko pokaže barve svojih delov (Večbarvno). Zdaj jih obdrži, ko zaobljate ali posnamete njene robove, jo votlite (stene noter), brišete ploskve, jo poenostavite ali razdelite. Nove ploskve spremenijo barvo tam, kjer se deli stikajo.\n\nPobarvano telo obdrži barve tudi, ko vanj izrežete luknjo, ga združite, razdelite ali poenostavite. Datoteka 3MF ali OBJ barvne skupine kaže iste barve kot pogled. Pri zelo velikih pobarvanih telesih urejevalnik ne obstane več za več sekund.\n\nSlika kaže rdečo in modro škatlo kot eno skupino: najprej zaobljeno, nato votljeno."
+    ],
+    [
+      "Votlenje sledi tudi rahlo nagnjenim oblikam",
+      "Ko je škatla ali valj nagnjen le za nekaj stopinj, votlina zdaj sledi njunim stranem in stene so povsod enako debele. Prej je do približno 20° votlina šla naravnost navzdol in je lahko pretrgala eno stran.\n\nOkrogla telesa z zaobljenim robom, cevi in izvrtine, ki se končajo v telesu, zdaj prav tako pridejo s čistimi stenami. Kjer debelina stene ne ustreza, plošča to pove, namesto da bi zgradila napačno telo."
+    ],
+    [
+      "Votlenje: hitrejši odgovori in ustavi se, ko želite",
+      "Zapiranje plošče za votlenje, izbira druge stene ali razveljavitev zdaj takoj konča dolgo votlenje mreže. Prej je lahko teklo do tri minute in zadrževalo druge korake.\n\nJajce v dveh polovicah že ima steno: če druga ne najde prostora, plošča to pove v približno sekundi, ne po pol minute ali več.\n\nUvožena mreža dobi še en poskus natančnega rezultata za vsako drugo steno in odprto stran.\n\nVotljeno telo z zaobljenimi robovi obdrži stene, ko ga močno pomanjšate ali povečate."
+    ],
+    [
+      "Zelena puščica za zasuk šteje kot plošča",
+      "Število, vtipkano ob zeleni puščici, zdaj pomeni isto kot Okoli Y v plošči. Prej je bil njegov predznak obrnjen. Miškino kolesce tam sledi; vlečenje je kot prej.\n\nPri več izbranih telesih lahko njihovo os vrtenja zdaj vtipkate kot X, Y in Z.\n\nVijačne luknje, izseki in ukrivljene puščice ostanejo okrogli, ko jih povlečete na eni strani.\n\nVse mere, narisane v 3D pogledu in v skici, so zdaj zapisane v zapisu številk vašega jezika."
+    ],
+    [
+      "Povlecite kopijo enkrat, nato jo ponovite",
+      "Držite Alt in povlecite obliko, pa dobite kopijo. Pritisnite Ctrl+D takoj za tem in naslednja kopija gre isto pot. Enako deluje za zasuk ob puščicah za zasuk in za več delov hkrati.\n\nČe želite kopijo na istem mestu, kliknite stran, ponovno izberite kopijo in pritisnite Ctrl+D."
+    ],
+    [
+      "Prilepljene kopije ostanejo na snap mreži",
+      "Ctrl+V in »Prilepi sem« zdaj premakneta kopijo za cele korake nastavljene snap mreže. Če original leži na mreži, leži tudi kopija, ne glede na velikost. Doslej je lahko pristala med črtami, na primer pri kocki 15 mm.\n\nZ izklopljeno mrežo se nič ne spremeni."
+    ],
+    [
+      "Skica: prečka čez U ni več luknja",
+      "Prečka, narisana čez dva kraka črke U, je zdaj telo zase, združeno z U. Prej je ostala samo prečka ali pa skice ni bilo mogoče zgraditi. Uvožene risbe SVG s tako prečko pridejo kot skica, ki jo lahko urejate. Prave luknje ostanejo luknje."
+    ],
+    [
+      "Poškodovana datoteka programa se popravi sama",
+      "Če je bila datoteka programa na poti do vašega računalnika poškodovana, se noben načrt ni več odprl, tudi po ponovnem zagonu. Program zdaj preveri vsako datoteko, ki jo hrani za delo brez povezave, in poškodovano znova dobi s strežnika. Vaši načrti niso bili prizadeti."
+    ]
   ]
 }
