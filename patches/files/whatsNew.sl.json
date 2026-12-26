@@ -7374,5 +7374,107 @@
       "Poškodovana datoteka programa se popravi sama",
       "Če je bila datoteka programa na poti do vašega računalnika poškodovana, se noben načrt ni več odprl, tudi po ponovnem zagonu. Program zdaj preveri vsako datoteko, ki jo hrani za delo brez povezave, in poškodovano znova dobi s strežnika. Vaši načrti niso bili prizadeti."
     ]
+  ],
+  "1.215.0": [
+    [
+      "Zlitje: oblike se zlivajo ena v drugo",
+      "Izberite dve obliki ali več, ki se dotikajo ali ležijo blizu skupaj, in kliknite Zlitje v skupini Združi. Med njima zraste zaobljen prehod, kot da bi bili iz gline: nos na glavi, gumb na pokrovu.\n\nŠirino nastavite v plošči. Ostalo obdrži ravne ploskve in ostre robove, deli pa ostanejo urejljivi: zlitje odprete kot skupino in premaknete en del."
+    ],
+    [
+      "Oblikovan valj: kupole, krožniki, leče in fižoli",
+      "Novi Oblikovan valj pod Osnovnimi oblikami je valj, katerega vrh in dno se izboklita ali udreta, vsak za svojo količino. Povlecite pike nad sredino ali vtipkajte števila; višina na robu ostane.\n\nRobove lahko zaobljite, odprtina skozi sredino pa iz njega naredi obroč. Od zgoraj je lahko krog, oval, D ali fižol: za gumbe, tipke, sklede in ročaje."
+    ],
+    [
+      "Nosilci, kanali in profili z režami",
+      "Nova Profilna palica pod Osnovnimi oblikami da nosilec I ali H, palico T, kanal U, Z-profil, kotnik L, omega profil (DIN letev) ali profil z režami 20, 30 ali 40 mm. Nastavite velikost, debeline in polmer.\n\nKopijo palice, spremenjeno v luknjo in združeno z drugim delom, izreže režo, v kateri palica drsi, z zračnostjo, ki jo izberete."
+    ],
+    [
+      "Steza za frnikole: zgradite svojo",
+      "Nova oblika pod Sistemi in predloge: ravni kosi, ovinki in spirale, ki enakomerno padajo od enega do drugega konca. V plošči nastavite velikost frnikole, naklon in polmer. Z ravnim dnom po njej vozijo tudi majhni avtomobilčki.\n\nVsi kosi iste velikosti se prilegajo drug drugemu. Dve luknji na vsakem koncu sprejmeta kratka kosa filamenta, ki stezo držita skupaj."
+    ],
+    [
+      "Valovita pločevina za strehe in stene",
+      "Za maketo hiš, hal in lop je pod »Hiše in deli stavb« nova oblika: valovita pločevina kot val, s trapezastimi rebri, z rebri ali s stojnimi šivi.\n\nRobovi se vedno končajo ravno, zato lahko položite več pločevin ob eno drugo in vzorec teče naprej. Vanjo lahko izrežete okna in vrata ter zaobljite robove."
+    ],
+    [
+      "Proste opeke: zid razstavite opeko za opeko",
+      "Površinska tekstura Opeke lahko zdaj položi vsako opeko kot telo zase. Vklopite Vzorec kot svoj del in nato Proste opeke. Opeke se v vogalih prepletajo in so lepo izrezane pri oknih in čelih.\n\nOdprite sveženj, da opeke vzamete ven, eno potisnete naprej ali nekaj obarvate drugače: razvalina, stara hiša, vrtni zid. Neenakomerne velikosti iz njih naredijo grobe kamnite bloke."
+    ],
+    [
+      "Star omet čez proste opeke",
+      "Proste opeke lahko zdaj nosijo plast starega ometa, ponekod razpadlega v razcefrane lise, kjer se kažejo opeke. Nastavite Omet čez opeke na delež sten, ki jih še pokriva, nato velikost golih lis in kako daleč omet moli.\n\nOmet je svoj del: dajte mu barvo in natisnite hišne stene v dveh ali treh barvah. Drugačna Razporeditev premakne lise."
+    ],
+    [
+      "Poglejte pokrov, zaprt na škatli",
+      "»Naredi pokrov« zdaj lahko postavi pokrov zaprt na škatlo, da vidite, kako se prilega, preden natisnete. Pokrov z navojem je privit, bajonetni zaklenjen. S prerezom lahko pogledate noter.\n\nZa tisk odkljukajte in naredite pokrov znova. Takrat leži ob škatli kot prej."
+    ],
+    [
+      "Drsni pokrov: mehkejši kliki na poti",
+      "Pri škatli s predeli lahko zdaj nastavite, kako močno se drsni pokrov zaskoči pri vsaki predelni steni, ločeno od klika, ki škatlo drži zaprto. Ena izboklina namesto dveh manj obrablja predelne stene.\n\nIsta izboklina tudi prepreči, da bi pokrov izpadel, ko ga odprete do konca, tudi pri škatli brez predelnih sten."
+    ],
+    [
+      "Adapter: samo kliknite na strani",
+      "Doslej ste iz seznama izbrali, katere strani adapter povezuje. Z »Klikni na strani« zdaj kliknete nanje kar na telesih. To je veliko lažje pri nagnjenih ali zasukanih telesih."
+    ],
+    [
+      "Gradniki: poiščite pravo prileganje",
+      "Nastavitve gradnika imajo nov gumb, ki na ploščo postavi šest majhnih preizkusnih gradnikov. Vsak ima drugo prileganje, njegova številka pa stoji na čelu.\n\nNatisnite jih, preizkusite na gradnikih, ki jih imate, in uporabite številko tistega, ki drži najbolje, za vse svoje gradnike."
+    ],
+    [
+      "Izrez črk in logotipov z zračnostjo",
+      "Besedila z obrisom ali s širšimi ali ožjimi črkami, skice, SVG-ji in skupine besedil se zdaj lahko izrežejo iz telesa z zračnostjo, ne glede na število trikotnikov. Prej so bila gosta zavrnjena.\n\nČe je uvožen del še vedno pregost, ima okno gumb, ki odpre »Poenostavi mrežo« za natanko ta del."
+    ],
+    [
+      "Polovici jajca, ki se zapreta in držita",
+      "Preizkusni tisk je pokazal, da se polovici jajca, ki se zaskočita, nista zaprli do konca, polovici, ki zdrsneta skupaj, pa sta se razšli. Nova jajca začnejo z boljšimi vrednostmi.\n\nPri polovicah, ki se zaskočita, lahko zdaj nastavite tudi, kako daleč greben moli: manj za lažji klik, več za trdnejšega. Jajca v vaših shranjenih načrtih obdržijo svoje mere."
+    ],
+    [
+      "Veliki navoji in ležaji se prosto vrtijo",
+      "Veliki navoji z majhno zračnostjo so se lahko zatikali, veliki natisnjeni ležaji pa zlepili. Novi se zdaj računajo natančneje, tako da je nastavljena zračnost res tam. Pri novem škripcu s kroglastim ležajem rame ne drgne več ob notranji obroč.\n\nDeli v shranjenih načrtih ostanejo natanko takšni, kot so. Za novo obliko del vstavite znova."
+    ],
+    [
+      "Zasuk na kot s klikom na oznako",
+      "Kliknite ukrivljeno puščico in krog za zasuk ostane odprt ob polju s številko. Zdaj lahko kliknete tudi eno od njegovih oznak in oblika se zasuka tja. Oznaka pod kazalcem zasveti in pokaže svoj kot; s Shift so oznake na vsakih 11,25°."
+    ],
+    [
+      "Majhni koraki na lastnih tipkah",
+      "Za makro tipke ali nadzorno ploščo z gumbi: zasukajte izbor okoli X, Y ali Z za 1° ali 45°, premaknite ga za en korak mreže vzdolž osi ali zasukajte in premaknite pogled, medtem ko izbor ostane. Tipke nastavite v oknu bližnjic pod »Vaše lastne tipke«."
+    ],
+    [
+      "Položaj ali velikost? Zdaj vidite takoj",
+      "V 3D pogledu imajo števila, ki povedo, kje telo stoji, zdaj črtkan rob in os spredaj, na primer X 58,55. To velja za razdalje do izhodišča, višino nad delovno ploskvijo in pot premika.\n\nVelikosti obdržijo polni rob in golo število. Tako ne posežete več po napačnem polju, tudi če so polja v barvah osi."
+    ],
+    [
+      "Skrite oblike gredo zraven",
+      "Skrite oblike, ki sodijo k vašemu izboru, zdaj vedno gredo zraven: ko ga premaknete, dvignete ali zasukate in ko spremenite njegovo velikost. Doslej so včasih ostale zadaj in se, ko ste jih spet pokazali, niso več ujemale z ostalim.\n\nPripenjanje in poravnavanje gresta po tem, kar vidite. Zaklenjene oblike ostanejo, kjer so."
+    ],
+    [
+      "Posamezne črke v eni vrstici",
+      "Črke, narejene ena za drugo, se zdaj prilegajo kot napisana beseda. Izberite več besedil in v plošči nastavite eno velikost črk za vse.\n\nNato kliknite Poravnaj na osnovnico: vse stojijo na eni črti, rep črke g pa visi pod njo. Če pozneje spremenite velikost, vrsta ostane na svoji črti."
+    ],
+    [
+      "Ikonska oznaka: cela slika kot ikona",
+      "PNG na prozornem ozadju lahko zdaj postane ikonska oznaka v celoti: izberite Cela slika pod Izsledeno iz. Doslej je manjkal bodisi svetli bodisi temni del risbe.\n\n»Druga datoteka …« na dokončani oznaki zdaj vpraša tudi, kateri del PNG ali JPG želite. Oznaka obdrži svoje plasti, širino in mesto."
+    ],
+    [
+      "Hebrejsko in arabsko besedilo: števila na svojem mestu",
+      "V obliki besedila znaki za odstotek, valuto in stopinje zdaj stojijo na pravi strani svojega števila, več števil v eni vrstici pa obdrži vrstni red, kot ga prikaže brskalnik.\n\nBesedilo, ki ste ga naredili prej, se spremeni, ko ga uredite."
+    ],
+    [
+      "Gumb Nazaj v brskalniku vodi na začetno stran",
+      "Pritisk na Nazaj v brskalniku je prej iz odprtega načrta popolnoma zapustil program. Zdaj vodi na začetno stran, tako kot gumb s hišico, načrt pa se prej shrani. Naprej ga spet odpre.\n\nMed odprto skico, okno, ki čaka na odgovor, ali vlečenjem Nazaj ostane v načrtu."
+    ],
+    [
+      "Risbe kot PDF v vseh pisavah",
+      "Imena in oznake v cirilici, grščini, arabščini, hebrejščini ali tajščini se zdaj v PDF risbe pojavijo, kot ste jih vtipkali; prej so bili vprašaji ali angleške besede. Poljščina, češčina, madžarščina, romunščina, slovenščina in turščina obdržijo vse naglase. Besedilo je še vedno mogoče iskati in kopirati."
+    ],
+    [
+      "Referenčne slike obdržijo barve",
+      "Prosojna referenčna slika je prej izgledala, kot da čez njo leži bledo siv list. Zdaj vidite sliko samo v njenih barvah, to, kar leži za njo, pa sveti skozi toliko, kot ste nastavili. To zelo olajša sledenje."
+    ],
+    [
+      "Hitreje z velikimi zbirkami in veliki načrti",
+      "Nekateri koraki so trajali dolgo pri velikih zbirkah in velikih načrtih. Ni hitrejši ves program, ti pa so:\n– Razvrščanje začetne strani z 800 načrti je približno 11-krat hitrejše (0,1 namesto 1,2 sekunde)\n– Spreminjanje posameznih skupin v načrtu s 1000 skupinami je približno 4-krat hitrejše\n– Votlenje nagnjenega jajca, odprtega spodaj, traja okoli 2 sekundi namesto več kot 2 minut\n– Votlenje jajca z ostrimi vogali navzven traja približno petino časa\n– Priprava naslednjega shranjevanja modela s 300.000 pobarvanimi ploskvami traja 3 milisekunde namesto skoraj sekunde, njegova datoteka pa je veliko manjša (0,3 namesto 4,2 MB)\n\nPoleg tega je bil ves program še enkrat pregledan in popravljenih je bilo veliko majhnih napak: pri shranjevanju in odpiranju, v skicah, pri razveljavljanju in v besedilih vseh jezikov."
+    ]
   ]
 }
