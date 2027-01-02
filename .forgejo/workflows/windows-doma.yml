@@ -3,6 +3,8 @@ name: Windows doma (Forgejo)
 # Vzporedna gradnja samo za Windows 10/11 (x64) na domačem strežniku. GitHub ostane izvor in gradi vse tri programe (Windows, macOS,
 # macOS Monterey); ta postopek na Forgejo zgradi samo Windows, da se da primerjati hitrost.
 # Forgejo uporabi mapo .forgejo/workflows namesto .github/workflows, zato se GitHubovi postopki tu ne izvajajo.
+# Kodo postopek sam povleče z GitHuba (repozitorij je javen), zato na Forgejo ni treba ročno prenašati vsake izdaje:
+# dovolj je oznaka v* na Forgejo (ali ročni zagon).
 #
 # Nastavitve (Forgejo: Nastavitve repozitorija -> Actions -> Variables; nobena ni obvezna):
 #   RUNNER_LABEL  oznaka tekača (privzeto: docker)
@@ -28,7 +30,16 @@ jobs:
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           echo "Začetek opravila (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-      - uses: actions/checkout@v4
+      - name: Koda iz GitHuba (izvor ostane tam, domači strežnik jo le zgradi)
+        shell: bash
+        run: |
+          set -e
+          if [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then REF="refs/tags/$GITHUB_REF_NAME"; else REF="refs/heads/main"; fi
+          git init -q .
+          git remote add github https://github.com/andrej-cds/LayerLab.git
+          git fetch -q --depth 1 github "$REF"
+          git checkout -q -f FETCH_HEAD
+          git log --oneline -1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
