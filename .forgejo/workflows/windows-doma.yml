@@ -1,0 +1,79 @@
+name: Windows doma (Forgejo)
+
+# Vzporedna gradnja samo za Windows 10/11 (x64) na domačem strežniku. GitHub ostane izvor in gradi vse tri programe (Windows, macOS,
+# macOS Monterey); ta postopek na Forgejo zgradi samo Windows, da se da primerjati hitrost.
+# Forgejo uporabi mapo .forgejo/workflows namesto .github/workflows, zato se GitHubovi postopki tu ne izvajajo.
+#
+# Nastavitve (Forgejo: Nastavitve repozitorija -> Actions -> Variables; nobena ni obvezna):
+#   RUNNER_LABEL  oznaka tekača (privzeto: docker)
+#   FORGEJO_URL   naslov Forgejo, dosegljiv iz vsebnika (privzeto: naslov iz nastavitev strežnika)
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows 10/11 (x64) doma
+    runs-on: ${{ vars.RUNNER_LABEL || 'docker' }}
+    container:
+      # Node in Wine v eni sliki: namestitveni program NSIS za Windows se na Linuxu gradi z Wine.
+      image: electronuserland/builder:wine
+    env:
+      LAYERLING_TYPES_CHECKED: "1"
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Štoparica - začetek opravila
+        shell: bash
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          echo "Začetek opravila (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Zgradi spletni del
+        run: node scripts/build-web.mjs --fresh
+      - name: Različica iz oznake
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - name: Pakiranje za Windows
+        run: npx electron-builder --win --x64 --publish never
+      - name: Izdaja na Forgejo (program, latest.yml in blockmap)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ vars.FORGEJO_URL || github.server_url }}
+        run: |
+          set -e
+          API="$BASE/api/v1/repos/$GITHUB_REPOSITORY"
+          AUTH="Authorization: token $TOKEN"
+          ID=$(curl -fsS -H "$AUTH" "$API/releases/tags/$GITHUB_REF_NAME" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))' 2>/dev/null || true)
+          if [ -z "$ID" ]; then
+            BODY=$(python3 - <<'PY'
+          import json, os
+          p = "release-notes/%s.md" % os.environ["GITHUB_REF_NAME"]
+          print(json.dumps({"tag_name": os.environ["GITHUB_REF_NAME"], "name": os.environ["GITHUB_REF_NAME"], "body": open(p, encoding="utf-8").read() if os.path.exists(p) else ""}))
+          PY
+            )
+            ID=$(curl -fsS -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          fi
+          for f in dist/*.exe dist/*.exe.blockmap dist/latest.yml; do
+            [ -f "$f" ] || continue
+            echo "Nalagam $f"
+            curl -fsS -H "$AUTH" -F "attachment=@$f" "$API/releases/$ID/assets?name=$(basename "$f")" > /dev/null
+          done
+      - name: Štoparica - konec opravila
+        if: always()
+        shell: bash
+        run: |
+          END=$(date +%s)
+          S=$((END - ${START:-$END}))
+          echo "Konec opravila (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          MSG="Windows doma (Forgejo): opravilo je trajalo $((S / 60)) min $((S % 60)) s ($S s)"
+          echo "$MSG"
+          echo "$MSG" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"

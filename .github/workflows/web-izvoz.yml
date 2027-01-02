@@ -1,0 +1,35 @@
+name: Spletni izvoz
+
+# Zgradi statični spletni izvoz (za podmapo /layerling na strežniku Abyss) in ga shrani kot prenosljivo datoteko.
+# Gradnja spleta potrebuje več pomnilnika, kot ga ima delovni zabojnik, zato steče tukaj.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  izvoz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Zgradi spletni izvoz (popravki, gradnja, preusmeritve starih naslovov vodnika)
+        env:
+          LAYERLING_TYPES_CHECKED: "1"
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: node scripts/export-web.mjs
+      - name: Stisni v eno datoteko
+        run: cd web-export && zip -qr ../web-izvoz.zip . && ls -l ../web-izvoz.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-izvoz
+          path: web-izvoz.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

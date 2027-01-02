@@ -5,7 +5,7 @@
 //   node scripts/export-web.mjs --base=            -> izvoz za koren naslova (brez podmape)
 //
 // Rezultat: web-export/ (vsebino prekopirajte na strežnik; mapo `store` na strežniku ohranite).
-import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { applyPatches } from "../patches/apply.mjs";
 import { capture, hasUpstream, ourVersion, projectRoot, readUpstreamPin, run, upstreamDir } from "./lib.mjs";
@@ -91,5 +91,33 @@ if (base) {
   if (sw === before) throw new Error("sw.js ni bil spremenjen");
   writeFileSync(swFile, sw);
   console.log("sw.js prilagojen za podmapo.");
+}
+// Vodnik se je v originalu (1.217) preselil pod /guide/. Statičen izvoz nima preusmeritev, zato za vsak stari naslov
+// (mapa jezika in imena strani v nemščini, nizozemščini, slovenščini) napišemo majhno stran, ki bralca pošlje naprej.
+{
+  const old = JSON.parse(readFileSync(join(upstreamDir, "apps", "web", "src", "lib", "guideOldAddresses.json"), "utf8"));
+  const stub = (to) =>
+    `<!doctype html><html><head><meta charset="utf-8"><title>LayerLab</title><meta name="robots" content="noindex">` +
+    `<link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}">` +
+    `<script>location.replace(${JSON.stringify(to)}+location.hash)</script></head>` +
+    `<body><p><a href="${to}">${to}</a></p></body></html>\n`;
+  let stubs = 0;
+  for (const [from, dest] of Object.entries(old.folders)) {
+    const dir = join(out, from);
+    if (existsSync(join(dir, "_next"))) continue;
+    const renamed = old.pages[from] ?? {};
+    const pagesOfFolder = existsSync(join(out, dest))
+      ? readdirSync(join(out, dest)).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5))
+      : ["index"];
+    const map = new Map(pagesOfFolder.map((name) => [name, name]));
+    for (const [oldName, englishName] of Object.entries(renamed)) map.set(oldName, englishName);
+    mkdirSync(dir, { recursive: true });
+    for (const [oldName, name] of map) {
+      writeFileSync(join(dir, `${oldName}.html`), stub(`${base}/${dest}/${name}.html`));
+      stubs++;
+    }
+    writeFileSync(join(dir, "index.html"), stub(`${base}/${dest}/index.html`));
+  }
+  console.log(`Preusmeritve starih naslovov vodnika: ${stubs} strani.`);
 }
 console.log(`Izvoz je v web-export/ (podmapa: ${base || "koren naslova"}).`);

@@ -47,6 +47,12 @@ const TOOL_LABEL_TEXTS = {
   uk: ["Назви кнопок", "Лише значки", "Значки та назви", "Лише назви"],
 };
 
+/** Kartica pomoči za izbiro »Imena gumbov« (nastavitve delovne ravnine): slovensko in angleško, drugi jeziki dobijo angleško. */
+const TOOL_LABEL_HINT = {
+  en: "Shows the name under or instead of the icon on the tool buttons. Choose Icons only for the smallest bar, Icons and names to learn the tools, Names only if you prefer words.",
+  sl: "Pokaže ime pod ikono ali namesto nje na gumbih orodij. Samo ikone dajo najmanjšo vrstico, Ikone in imena pomagajo pri učenju orodij, Samo imena pa so za tiste, ki imajo raje besede.",
+};
+
 /** Vsak popravek: v `file` zamenja natanko eno pojavitev `find` z `replace`. `marker` pove, da je že uporabljen. */
 export const edits = [
   {
@@ -144,17 +150,17 @@ export const edits = [
     name: "Namig za namestitev PWA: v namizni različici ni smiseln",
     file: "apps/web/src/components/InstallAppHint.tsx",
     marker: "layerlingDesktop",
-    find: '    if (!offlineAvailable()) return;\n    if (runsAsInstalledApp()) {',
+    find: '    if (!offlineAvailable() || isEmbedded()) return;\n    if (runsAsInstalledApp()) {',
     replace:
-      '    if ((window as unknown as { layerlingDesktop?: unknown }).layerlingDesktop) return;\n    if (!offlineAvailable()) return;\n    if (runsAsInstalledApp()) {',
+      '    if ((window as unknown as { layerlingDesktop?: unknown }).layerlingDesktop) return;\n    if (!offlineAvailable() || isEmbedded()) return;\n    if (runsAsInstalledApp()) {',
   },
   {
     name: "Desktop: različica lupine v nogi",
     stage: "jezik",
     file: "apps/web/src/components/AppFooter.tsx",
     marker: "DesktopVersion",
-    find: '{t("dashboard.releaseNotes", { version })}\n          </a>,',
-    replace: '{t("dashboard.releaseNotes", { version })}\n          </a>,\n          <DesktopVersion key="desktop-version" />,',
+    find: '{t("dashboard.releaseNotes", { version: shownVersion(version) })}\n          </a>,',
+    replace: '{t("dashboard.releaseNotes", { version: shownVersion(version) })}\n          </a>,\n          <DesktopVersion key="desktop-version" />,',
   },
   {
     name: "Desktop: uvoz komponente z različico lupine",
@@ -337,8 +343,8 @@ export const edits = [
     stage: "podmapa",
     file: "apps/web/src/components/workplane/SecondaryToolbar.tsx",
     marker: "--shape-icon\": `url(${process.env.NEXT_PUBLIC_LAYERLING_BASE",
-    find: "\"--shape-icon\": `url(/${shape.menuIcon.replace(/^\\/+/, \"\")})`",
-    replace: "\"--shape-icon\": `url(${process.env.NEXT_PUBLIC_LAYERLING_BASE ?? \"\"}/${shape.menuIcon.replace(/^\\/+/, \"\")})`",
+    find: "\"--shape-icon\": `url(/${(shape.colorIcon ?? shape.menuIcon).replace(/^\\/+/, \"\")})`",
+    replace: "\"--shape-icon\": `url(${process.env.NEXT_PUBLIC_LAYERLING_BASE ?? \"\"}/${(shape.colorIcon ?? shape.menuIcon).replace(/^\\/+/, \"\")})`",
   },
   {
     name: "Podmapa: brez klica na api.github.com (zasebnost obiskovalcev spletne različice)",
@@ -431,34 +437,26 @@ export const edits = [
   {
     name: "Pisave: seznam v urejevalniku lastnosti",
     stage: "jezik",
-    file: "apps/web/src/components/workplane/ShapeInspector.tsx",
+    file: "apps/web/src/lib/textFontOptions.ts",
     marker: "textFontNames().map",
-    find: "TEXT_FONT_OPTIONS.map((value)",
-    replace: "textFontNames().map((value)",
+    find: "    ...BUILT_IN_TEXT_FONTS.map((value) => ({ value, label: value, group: builtIn })),",
+    replace: "    ...textFontNames().map((value) => ({ value, label: value, group: builtIn })),",
   },
   {
     name: "Pisave: uvoz seznama v urejevalniku lastnosti",
     stage: "jezik",
-    file: "apps/web/src/components/workplane/ShapeInspector.tsx",
-    marker: "import { textFontNames }",
-    find: "import { GuideHelpLink } from \"@/components/GuideHelpLink\";",
-    replace: "import { GuideHelpLink } from \"@/components/GuideHelpLink\";\nimport { textFontNames } from \"@/lib/textFonts\";",
-  },
-  {
-    name: "Pisave: odstrani stari seznam (urejevalnik lastnosti)",
-    stage: "jezik",
-    file: "apps/web/src/components/workplane/ShapeInspector.tsx",
-    marker: "// seznam pisav je v textFonts",
-    find: "const TEXT_FONT_OPTIONS = [\"Multilanguage\", \"Sans\", \"Serif\", \"Script\", \"Monospace\", \"Rounded\", \"Stencil\", \"Japanese\"];",
-    replace: "// seznam pisav je v textFonts",
+    file: "apps/web/src/lib/textFontOptions.ts",
+    marker: "ensureJapaneseGlyphs, textFontLabel, textFontNames",
+    find: "import { customFontList, ensureJapaneseGlyphs, textFontLabel } from \"@/lib/textFonts\";",
+    replace: "import { customFontList, ensureJapaneseGlyphs, textFontLabel, textFontNames } from \"@/lib/textFonts\";",
   },
   {
     name: "Pisave: seznam v nastavitvah delovne ravnine",
     stage: "jezik",
     file: "apps/web/src/components/workplane/WorkspaceSettingsModal.tsx",
     marker: "textFontNames().map",
-    find: "TEXT_FONT_OPTIONS.map((value)",
-    replace: "textFontNames().map((value)",
+    find: "    ...BUILT_IN_TEXT_FONTS.map((value) => ({ value, label: value })),",
+    replace: "    ...textFontNames().map((value) => ({ value, label: value })),",
   },
   {
     name: "Pisave: uvoz seznama v nastavitvah",
@@ -469,20 +467,12 @@ export const edits = [
     replace: "import { GuideHelpLink } from \"@/components/GuideHelpLink\";\nimport { textFontNames } from \"@/lib/textFonts\";",
   },
   {
-    name: "Pisave: odstrani stari seznam (nastavitve)",
-    stage: "jezik",
-    file: "apps/web/src/components/workplane/WorkspaceSettingsModal.tsx",
-    marker: "// seznam pisav je v textFonts",
-    find: "const TEXT_FONT_OPTIONS = [\"Multilanguage\", \"Sans\", \"Serif\", \"Script\", \"Monospace\", \"Rounded\", \"Stencil\", \"Japanese\"];",
-    replace: "// seznam pisav je v textFonts",
-  },
-  {
     name: "Pisave: privzeta pisava sprejme tudi lastne",
     stage: "jezik",
-    file: "apps/web/src/lib/workplaneSettings.ts",
-    marker: "source.font.length <= 80",
-    find: "[\"Multilanguage\", \"Sans\", \"Serif\", \"Script\", \"Monospace\", \"Rounded\", \"Stencil\"].includes(source.font)",
-    replace: "(typeof source.font === \"string\" && source.font.length > 0 && source.font.length <= 80)",
+    file: "apps/web/src/lib/textFontNames.ts",
+    marker: "value.length <= 80",
+    find: "return typeof value === \"string\" && (BUILT_IN_TEXT_FONTS.includes(value) || isCustomFontId(value));",
+    replace: "return typeof value === \"string\" && (BUILT_IN_TEXT_FONTS.includes(value) || isCustomFontId(value) || (value.length > 0 && value.length <= 80));",
   },
   {
     name: "Slovenščina: jezikovni namig za napake",
@@ -737,8 +727,8 @@ export const edits = [
     name: "Izvozno okno: slog gumba Fusion",
     file: "apps/web/src/app/globals.css",
     marker: "export-program-button",
-    find: ".export-format-slider[data-format=\"drawing\"]::before {",
-    replace: ".export-format-slider[data-format=\"fusion\"]::before {\n  display: none;\n}\n\n.export-program-button {\n  height: 38px;\n  padding: 0 22px;\n  color: #94816c;\n  font-size: 12px;\n  font-weight: 850;\n  letter-spacing: 0.02em;\n  background: #f6f2ec;\n  border: 1px solid #ede6d9;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.export-program-button:hover {\n  color: #6a4722;\n}\n\n.export-program-button[aria-checked=\"true\"] {\n  color: #9f5508;\n  background: #fff;\n  border-color: #ddab78;\n  box-shadow: 0 2px 7px rgba(89, 59, 27, 0.12);\n}\n\n.export-format-slider[data-format=\"drawing\"]::before {",
+    find: "\n\n.export-format-slider[data-format=\"drawing\"]::before {",
+    replace: "\n\n.export-format-slider[data-format=\"fusion\"]::before {\n  display: none;\n}\n\n.export-program-button {\n  height: 38px;\n  padding: 0 22px;\n  color: #94816c;\n  font-size: 12px;\n  font-weight: 850;\n  letter-spacing: 0.02em;\n  background: #f6f2ec;\n  border: 1px solid #ede6d9;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.export-program-button:hover {\n  color: #6a4722;\n}\n\n.export-program-button[aria-checked=\"true\"] {\n  color: #9f5508;\n  background: #fff;\n  border-color: #ddab78;\n  box-shadow: 0 2px 7px rgba(89, 59, 27, 0.12);\n}\n\n.export-format-slider[data-format=\"drawing\"]::before {",
   },
   {
     name: "Izvozno okno: stanje za gumb SolidCraft",
@@ -836,7 +826,7 @@ export const edits = [
     file: "apps/web/src/components/workplane/WorkspaceSettingsModal.tsx",
     marker: "workspace.toolLabels\")}",
     find: "                          {t(TOOLBAR_SIZE_LABEL_KEYS[size])}\n                        </option>\n                      ))}\n                    </select>\n                  </label>\n",
-    replace: "                          {t(TOOLBAR_SIZE_LABEL_KEYS[size])}\n                        </option>\n                      ))}\n                    </select>\n                  </label>\n                  <label className=\"workspace-select\" data-help={t(\"workspace.toolLabels\")}>\n                    <span>{t(\"workspace.toolLabels\")}</span>\n                    <select\n                      value={toolLabels}\n                      onChange={(event) => setToolLabels(event.currentTarget.value as ToolLabels)}\n                    >\n                      {TOOL_LABELS_OPTIONS.map((mode) => (\n                        <option key={mode} value={mode}>\n                          {t(TOOL_LABELS_LABEL_KEYS[mode])}\n                        </option>\n                      ))}\n                    </select>\n                  </label>\n",
+    replace: "                          {t(TOOLBAR_SIZE_LABEL_KEYS[size])}\n                        </option>\n                      ))}\n                    </select>\n                  </label>\n                  <label className=\"workspace-select\" data-help={t(\"workspace.toolLabels\")}>\n                    <span {...settingHintProps(t(\"workspace.toolLabels\"), t(\"workspace.toolLabelsHint\"))}>{t(\"workspace.toolLabels\")}</span>\n                    <select\n                      value={toolLabels}\n                      onChange={(event) => setToolLabels(event.currentTarget.value as ToolLabels)}\n                    >\n                      {TOOL_LABELS_OPTIONS.map((mode) => (\n                        <option key={mode} value={mode}>\n                          {t(TOOL_LABELS_LABEL_KEYS[mode])}\n                        </option>\n                      ))}\n                    </select>\n                  </label>\n",
   },
   {
     name: "Imena gumbov: slog (ikone + ime, samo ime)",
@@ -855,6 +845,7 @@ export const edits = [
       `  "workspace.toolLabelsIcons": ${JSON.stringify(texts[1])},`,
       `  "workspace.toolLabelsBoth": ${JSON.stringify(texts[2])},`,
       `  "workspace.toolLabelsText": ${JSON.stringify(texts[3])},`,
+      `  "workspace.toolLabelsHint": ${JSON.stringify(TOOL_LABEL_HINT[lang] ?? TOOL_LABEL_HINT.en)},`,
       '  "workspace.toolbarSizeLarge":',
     ].join("\n"),
   })),
@@ -891,8 +882,8 @@ export const edits = [
     stage: "jezik",
     file: "apps/web/src/components/AppFooter.tsx",
     marker: "process.env.NEXT_PUBLIC_CDS_VERSION ?",
-    find: "<a href={releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" title={t(\"dashboard.releaseNotesTitle\")} data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version })}",
-    replace: "<a href={process.env.NEXT_PUBLIC_CDS_VERSION ? `${releaseNotesUrl()}/tag/v${process.env.NEXT_PUBLIC_CDS_VERSION}` : releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" title={t(\"dashboard.releaseNotesTitle\")} data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version: process.env.NEXT_PUBLIC_CDS_VERSION || version })}",
+    find: "<a href={releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" title={t(\"dashboard.releaseNotesTitle\")} data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version: shownVersion(version) })}",
+    replace: "<a href={process.env.NEXT_PUBLIC_CDS_VERSION ? `${releaseNotesUrl()}/tag/v${process.env.NEXT_PUBLIC_CDS_VERSION}` : releaseNotesUrl()} target=\"_blank\" rel=\"noreferrer\" key=\"releases\" title={t(\"dashboard.releaseNotesTitle\")} data-help={t(\"dashboard.footerHelp\")}>\n            {t(\"dashboard.releaseNotes\", { version: shownVersion(process.env.NEXT_PUBLIC_CDS_VERSION || version) })}",
   },
   {
     name: "Izvozno okno: stanje za gumb BambuStudio",
@@ -1036,6 +1027,7 @@ export const edits = [
     ["tests/unit/audit-gp33-16-server-files.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
     ["tests/unit/audit-gp34-63-long-names-temporary.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
     ["tests/unit/audit-gp9-05-r2-blindspots.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
+    ["tests/unit/audit-gp44-09-store-concurrency.test.ts", "${stat.size.toString(16)}-${Math.round(stat.mtimeMs * 1000).toString(16)}", "stat.mtimeMs"],
   ].map(([file, find, time]) => ({
     name: `Preizkus revizije na celo sekundo: ${file}${find.includes("${stat.size") ? "" : " (brez stat)"}`,
     file,
